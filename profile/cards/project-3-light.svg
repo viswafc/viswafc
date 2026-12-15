@@ -22,8 +22,8 @@
       fill: #091E12;
     }
     .muted { fill: #476B56; }
-    .accent { fill: #16A34A; }
-    .accent-alt { fill: #22C55E; }
+    .accent { fill: #7C3AED; }
+    .accent-alt { fill: #9333EA; }
     
     @keyframes prjPop {
       0%, 5% { opacity: 0.2; }
@@ -42,28 +42,28 @@
   </style>
   <defs>
     <linearGradient id="bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#F3FBF6"/>
-      <stop offset="72%" stop-color="#F3FBF6"/>
-      <stop offset="100%" stop-color="#16A34A" stop-opacity="0.06"/>
+      <stop offset="0%" stop-color="#F8F5FE"/>
+      <stop offset="72%" stop-color="#F8F5FE"/>
+      <stop offset="100%" stop-color="#7C3AED" stop-opacity="0.06"/>
     </linearGradient>
   </defs>
-  <rect x="1" y="1" width="628" height="208" rx="16" fill="#F3FBF6" stroke="#CBEBD7" stroke-width="2"/>
+  <rect x="1" y="1" width="628" height="208" rx="16" fill="#F8F5FE" stroke="#D8C7F7" stroke-width="2"/>
   <rect x="1" y="1" width="628" height="208" rx="16" fill="url(#bg-grad)"/>
   
-    <rect class="prj-sq anim-end" x="548" y="28" width="11" height="11" rx="2.5" fill="#7C3AED" style="animation-delay:0.00s"/><rect class="prj-sq anim-end" x="563" y="28" width="11" height="11" rx="2.5" fill="#E2F5EA" style="animation-delay:0.12s"/><rect class="prj-sq anim-end" x="578" y="28" width="11" height="11" rx="2.5" fill="#7C3AED" style="animation-delay:0.24s"/><rect class="prj-sq anim-end" x="548" y="43" width="11" height="11" rx="2.5" fill="#E2F5EA" style="animation-delay:0.12s"/><rect class="prj-sq anim-end" x="563" y="43" width="11" height="11" rx="2.5" fill="#9333EA" style="animation-delay:0.24s"/><rect class="prj-sq anim-end" x="578" y="43" width="11" height="11" rx="2.5" fill="#E2F5EA" style="animation-delay:0.36s"/><rect class="prj-sq anim-end" x="548" y="58" width="11" height="11" rx="2.5" fill="#7C3AED" style="animation-delay:0.24s"/><rect class="prj-sq anim-end" x="563" y="58" width="11" height="11" rx="2.5" fill="#E2F5EA" style="animation-delay:0.36s"/><rect class="prj-sq anim-end" x="578" y="58" width="11" height="11" rx="2.5" fill="#7C3AED" style="animation-delay:0.48s"/>
+    <rect class="prj-sq anim-end" x="548" y="28" width="11" height="11" rx="2.5" fill="#7C3AED" style="animation-delay:0.00s"/><rect class="prj-sq anim-end" x="563" y="28" width="11" height="11" rx="2.5" fill="#EDE5FB" style="animation-delay:0.12s"/><rect class="prj-sq anim-end" x="578" y="28" width="11" height="11" rx="2.5" fill="#7C3AED" style="animation-delay:0.24s"/><rect class="prj-sq anim-end" x="548" y="43" width="11" height="11" rx="2.5" fill="#EDE5FB" style="animation-delay:0.12s"/><rect class="prj-sq anim-end" x="563" y="43" width="11" height="11" rx="2.5" fill="#9333EA" style="animation-delay:0.24s"/><rect class="prj-sq anim-end" x="578" y="43" width="11" height="11" rx="2.5" fill="#EDE5FB" style="animation-delay:0.36s"/><rect class="prj-sq anim-end" x="548" y="58" width="11" height="11" rx="2.5" fill="#7C3AED" style="animation-delay:0.24s"/><rect class="prj-sq anim-end" x="563" y="58" width="11" height="11" rx="2.5" fill="#EDE5FB" style="animation-delay:0.36s"/><rect class="prj-sq anim-end" x="578" y="58" width="11" height="11" rx="2.5" fill="#7C3AED" style="animation-delay:0.48s"/>
     <text x="34" y="48" font-size="22" font-weight="700">Health Bot</text>
     <text x="34" y="88" font-size="14" class="muted">Intelligent health assistant bot for symptom and</text>
     <text x="34" y="110" font-size="14" class="muted">guidance daily wellness tracking.</text>
     <circle cx="42" cy="138" r="5" fill="#7C3AED"/>
     <text x="56" y="142" font-size="13" font-weight="700">Python</text>
     
-      <rect x="34" y="156" width="39" height="26" rx="6" fill="#E2F5EA" stroke="#7C3AED" stroke-opacity="0.45"/>
+      <rect x="34" y="156" width="39" height="26" rx="6" fill="#EDE5FB" stroke="#D8C7F7"/>
       <text x="53.5" y="173" font-size="12" fill="#9333EA" text-anchor="middle">#ai</text>
     
-      <rect x="83" y="156" width="81.5" height="26" rx="6" fill="#E2F5EA" stroke="#7C3AED" stroke-opacity="0.45"/>
+      <rect x="83" y="156" width="81.5" height="26" rx="6" fill="#EDE5FB" stroke="#D8C7F7"/>
       <text x="123.75" y="173" font-size="12" fill="#9333EA" text-anchor="middle">#chatbot</text>
     
-      <rect x="174.5" y="156" width="107" height="26" rx="6" fill="#E2F5EA" stroke="#7C3AED" stroke-opacity="0.45"/>
+      <rect x="174.5" y="156" width="107" height="26" rx="6" fill="#EDE5FB" stroke="#D8C7F7"/>
       <text x="228" y="173" font-size="12" fill="#9333EA" text-anchor="middle">#healthcare</text>
     
   

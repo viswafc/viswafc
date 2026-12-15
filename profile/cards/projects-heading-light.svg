@@ -22,8 +22,8 @@
       fill: #091E12;
     }
     .muted { fill: #476B56; }
-    .accent { fill: #16A34A; }
-    .accent-alt { fill: #22C55E; }
+    .accent { fill: #7C3AED; }
+    .accent-alt { fill: #9333EA; }
     
     @keyframes hdPop {
       0%, 5% { opacity: 0.2; }
@@ -42,12 +42,12 @@
   </style>
   <defs>
     <linearGradient id="bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#F3FBF6"/>
-      <stop offset="72%" stop-color="#F3FBF6"/>
-      <stop offset="100%" stop-color="#16A34A" stop-opacity="0.06"/>
+      <stop offset="0%" stop-color="#F8F5FE"/>
+      <stop offset="72%" stop-color="#F8F5FE"/>
+      <stop offset="100%" stop-color="#7C3AED" stop-opacity="0.06"/>
     </linearGradient>
   </defs>
-  <rect x="1" y="1" width="1278" height="74" rx="16" fill="#F3FBF6" stroke="#CBEBD7" stroke-width="2"/>
+  <rect x="1" y="1" width="1278" height="74" rx="16" fill="#F8F5FE" stroke="#D8C7F7" stroke-width="2"/>
   <rect x="1" y="1" width="1278" height="74" rx="16" fill="url(#bg-grad)"/>
   
     <rect x="44" y="30" width="14" height="14" rx="3" fill="#7C3AED"/>

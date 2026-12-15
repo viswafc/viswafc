@@ -22,8 +22,8 @@
       fill: #ECFDF3;
     }
     .muted { fill: #7EB093; }
-    .accent { fill: #22C55E; }
-    .accent-alt { fill: #4ADE80; }
+    .accent { fill: #A855F7; }
+    .accent-alt { fill: #C084FC; }
     
     @keyframes prjPop {
       0%, 5% { opacity: 0.2; }
@@ -42,28 +42,28 @@
   </style>
   <defs>
     <linearGradient id="bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#07110B"/>
-      <stop offset="72%" stop-color="#07110B"/>
-      <stop offset="100%" stop-color="#22C55E" stop-opacity="0.06"/>
+      <stop offset="0%" stop-color="#110B1C"/>
+      <stop offset="72%" stop-color="#110B1C"/>
+      <stop offset="100%" stop-color="#A855F7" stop-opacity="0.06"/>
     </linearGradient>
   </defs>
-  <rect x="1" y="1" width="628" height="208" rx="16" fill="#07110B" stroke="#143321" stroke-width="2"/>
+  <rect x="1" y="1" width="628" height="208" rx="16" fill="#110B1C" stroke="#3B2366" stroke-width="2"/>
   <rect x="1" y="1" width="628" height="208" rx="16" fill="url(#bg-grad)"/>
   
-    <rect class="prj-sq anim-end" x="548" y="28" width="11" height="11" rx="2.5" fill="#0D1F15" style="animation-delay:0.00s"/><rect class="prj-sq anim-end" x="563" y="28" width="11" height="11" rx="2.5" fill="#C084FC" style="animation-delay:0.12s"/><rect class="prj-sq anim-end" x="578" y="28" width="11" height="11" rx="2.5" fill="#0D1F15" style="animation-delay:0.24s"/><rect class="prj-sq anim-end" x="548" y="43" width="11" height="11" rx="2.5" fill="#A855F7" style="animation-delay:0.12s"/><rect class="prj-sq anim-end" x="563" y="43" width="11" height="11" rx="2.5" fill="#0D1F15" style="animation-delay:0.24s"/><rect class="prj-sq anim-end" x="578" y="43" width="11" height="11" rx="2.5" fill="#A855F7" style="animation-delay:0.36s"/><rect class="prj-sq anim-end" x="548" y="58" width="11" height="11" rx="2.5" fill="#0D1F15" style="animation-delay:0.24s"/><rect class="prj-sq anim-end" x="563" y="58" width="11" height="11" rx="2.5" fill="#C084FC" style="animation-delay:0.36s"/><rect class="prj-sq anim-end" x="578" y="58" width="11" height="11" rx="2.5" fill="#0D1F15" style="animation-delay:0.48s"/>
+    <rect class="prj-sq anim-end" x="548" y="28" width="11" height="11" rx="2.5" fill="#1B122E" style="animation-delay:0.00s"/><rect class="prj-sq anim-end" x="563" y="28" width="11" height="11" rx="2.5" fill="#C084FC" style="animation-delay:0.12s"/><rect class="prj-sq anim-end" x="578" y="28" width="11" height="11" rx="2.5" fill="#1B122E" style="animation-delay:0.24s"/><rect class="prj-sq anim-end" x="548" y="43" width="11" height="11" rx="2.5" fill="#A855F7" style="animation-delay:0.12s"/><rect class="prj-sq anim-end" x="563" y="43" width="11" height="11" rx="2.5" fill="#1B122E" style="animation-delay:0.24s"/><rect class="prj-sq anim-end" x="578" y="43" width="11" height="11" rx="2.5" fill="#A855F7" style="animation-delay:0.36s"/><rect class="prj-sq anim-end" x="548" y="58" width="11" height="11" rx="2.5" fill="#1B122E" style="animation-delay:0.24s"/><rect class="prj-sq anim-end" x="563" y="58" width="11" height="11" rx="2.5" fill="#C084FC" style="animation-delay:0.36s"/><rect class="prj-sq anim-end" x="578" y="58" width="11" height="11" rx="2.5" fill="#1B122E" style="animation-delay:0.48s"/>
     <text x="34" y="48" font-size="22" font-weight="700">ByteCraft</text>
     <text x="34" y="88" font-size="14" class="muted">Modular developer toolkit and CLI utilities built</text>
     <text x="34" y="110" font-size="14" class="muted">for rapid prototyping.</text>
     <circle cx="42" cy="138" r="5" fill="#A855F7"/>
     <text x="56" y="142" font-size="13" font-weight="700">JavaScript</text>
     
-      <rect x="34" y="156" width="47.5" height="26" rx="6" fill="#0D1F15" stroke="#A855F7" stroke-opacity="0.45"/>
+      <rect x="34" y="156" width="47.5" height="26" rx="6" fill="#1B122E" stroke="#3B2366"/>
       <text x="57.75" y="173" font-size="12" fill="#C084FC" text-anchor="middle">#cli</text>
     
-      <rect x="91.5" y="156" width="81.5" height="26" rx="6" fill="#0D1F15" stroke="#A855F7" stroke-opacity="0.45"/>
+      <rect x="91.5" y="156" width="81.5" height="26" rx="6" fill="#1B122E" stroke="#3B2366"/>
       <text x="132.25" y="173" font-size="12" fill="#C084FC" text-anchor="middle">#tooling</text>
     
-      <rect x="183" y="156" width="73" height="26" rx="6" fill="#0D1F15" stroke="#A855F7" stroke-opacity="0.45"/>
+      <rect x="183" y="156" width="73" height="26" rx="6" fill="#1B122E" stroke="#3B2366"/>
       <text x="219.5" y="173" font-size="12" fill="#C084FC" text-anchor="middle">#nodejs</text>
     
   

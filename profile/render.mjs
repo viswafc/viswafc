@@ -708,9 +708,31 @@ function renderStreakCard({ data, theme, fontCss }) {
   });
 }
 
+function getRepoTheme(theme, isDark) {
+  if (isDark) {
+    return {
+      ...theme,
+      card: '#110B1C',
+      border: '#3B2366',
+      accent: '#A855F7',
+      accentAlt: '#C084FC',
+      squares: ['#1B122E', '#4C1D95', '#6D28D9', '#9333EA', '#C084FC']
+    };
+  }
+  return {
+    ...theme,
+    card: '#F8F5FE',
+    border: '#D8C7F7',
+    accent: '#7C3AED',
+    accentAlt: '#9333EA',
+    squares: ['#EDE5FB', '#DDD6FE', '#C4B5FD', '#8B5CF6', '#6D28D9']
+  };
+}
+
 function renderProjectsHeadingCard({ theme, isDark, fontCss }) {
-  const purple = isDark ? '#A855F7' : '#7C3AED';
-  const purpleAlt = isDark ? '#C084FC' : '#9333EA';
+  const rTheme = getRepoTheme(theme, isDark);
+  const purple = rTheme.accent;
+  const purpleAlt = rTheme.accentAlt;
   let sqs = '';
   for (let i = 0; i < 8; i++) {
     const color = i % 2 === 0 ? purple : purpleAlt;
@@ -736,20 +758,21 @@ function renderProjectsHeadingCard({ theme, isDark, fontCss }) {
     fontCss,
     styles,
     body,
-    theme
+    theme: rTheme
   });
 }
 
 function renderProjectCard({ project, idx, theme, isDark, fontCss }) {
-  const purple = isDark ? '#A855F7' : '#7C3AED';
-  const purpleAlt = isDark ? '#C084FC' : '#9333EA';
+  const rTheme = getRepoTheme(theme, isDark);
+  const purple = rTheme.accent;
+  const purpleAlt = rTheme.accentAlt;
   const langColor = purple;
   let tagsSvg = '';
   let tx = 34;
   project.tags.slice(0, 3).forEach((tag) => {
     const w = tag.length * 8.5 + 22;
     tagsSvg += `
-      <rect x="${tx}" y="156" width="${w}" height="26" rx="6" fill="${theme.squares[0]}" stroke="${purple}" stroke-opacity="0.45"/>
+      <rect x="${tx}" y="156" width="${w}" height="26" rx="6" fill="${rTheme.squares[0]}" stroke="${rTheme.border}"/>
       <text x="${tx + w / 2}" y="173" font-size="12" fill="${purpleAlt}" text-anchor="middle">#${esc(tag)}</text>
     `;
     tx += w + 10;
@@ -760,7 +783,7 @@ function renderProjectCard({ project, idx, theme, isDark, fontCss }) {
   for (let r = 0; r < 3; r++) {
     for (let c = 0; c < 3; c++) {
       const active = (r + c + idx) % 2 === 0;
-      const color = active ? (c % 2 === 0 ? purple : purpleAlt) : theme.squares[0];
+      const color = active ? (c % 2 === 0 ? purple : purpleAlt) : rTheme.squares[0];
       const delay = ((r + c) * 0.12).toFixed(2);
       corner += `<rect class="prj-sq anim-end" x="${548 + c * 15}" y="${28 + r * 15}" width="11" height="11" rx="2.5" fill="${color}" style="animation-delay:${delay}s"/>`;
     }
@@ -801,7 +824,7 @@ function renderProjectCard({ project, idx, theme, isDark, fontCss }) {
     fontCss,
     styles,
     body,
-    theme
+    theme: rTheme
   });
 }
 
