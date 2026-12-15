@@ -23,7 +23,7 @@
     }
     .muted { fill: #476B56; }
     .accent { fill: #16A34A; }
-    .accent-alt { fill: #7C3AED; }
+    .accent-alt { fill: #22C55E; }
     
     @keyframes lnkPulse {
       0%, 5% { opacity: 0.35; }
@@ -44,7 +44,7 @@
     <linearGradient id="bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#F3FBF6"/>
       <stop offset="72%" stop-color="#F3FBF6"/>
-      <stop offset="100%" stop-color="#7C3AED" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#16A34A" stop-opacity="0.06"/>
     </linearGradient>
   </defs>
   <rect x="1" y="1" width="298" height="108" rx="16" fill="#F3FBF6" stroke="#CBEBD7" stroke-width="2"/>

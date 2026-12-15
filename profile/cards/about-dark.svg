@@ -23,7 +23,7 @@
     }
     .muted { fill: #7EB093; }
     .accent { fill: #22C55E; }
-    .accent-alt { fill: #A855F7; }
+    .accent-alt { fill: #4ADE80; }
     
     @keyframes drawLine {
       0%, 3% { stroke-dashoffset: 216; }
@@ -50,7 +50,7 @@
     <linearGradient id="bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#07110B"/>
       <stop offset="72%" stop-color="#07110B"/>
-      <stop offset="100%" stop-color="#A855F7" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#22C55E" stop-opacity="0.06"/>
     </linearGradient>
   </defs>
   <rect x="1" y="1" width="1278" height="298" rx="16" fill="#07110B" stroke="#143321" stroke-width="2"/>
@@ -60,7 +60,7 @@
     <line class="branch-line anim-end" x1="60" y1="88" x2="60" y2="250" stroke="#143321" stroke-width="3" stroke-linecap="round"/>
     
       <g class="commit-row anim-end" style="animation-delay:0.00s">
-        <rect x="53" y="81" width="14" height="14" rx="3" fill="#A855F7"/>
+        <rect x="53" y="81" width="14" height="14" rx="3" fill="#4ADE80"/>
         <text x="86" y="92" font-size="14" font-weight="700" class="accent">2cf0b46</text>
         <text x="195" y="92" font-size="13" font-weight="700" class="accent">(HEAD -&gt; main)</text>
         <text x="335" y="92" font-size="15">Building a LinkedIn-based MCP server</text>

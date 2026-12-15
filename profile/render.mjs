@@ -226,7 +226,7 @@ function wrapSvg({ width, height, title, fontCss, styles, body, theme }) {
     <linearGradient id="bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="${theme.card}"/>
       <stop offset="72%" stop-color="${theme.card}"/>
-      <stop offset="100%" stop-color="${theme.accentAlt}" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="${theme.accent}" stop-opacity="0.06"/>
     </linearGradient>
   </defs>
   <rect x="1" y="1" width="${width - 2}" height="${height - 2}" rx="16" fill="${theme.card}" stroke="${theme.border}" stroke-width="2"/>

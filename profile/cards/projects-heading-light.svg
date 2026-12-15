@@ -23,7 +23,7 @@
     }
     .muted { fill: #476B56; }
     .accent { fill: #16A34A; }
-    .accent-alt { fill: #7C3AED; }
+    .accent-alt { fill: #22C55E; }
     
     @keyframes hdPop {
       0%, 5% { opacity: 0.2; }
@@ -44,7 +44,7 @@
     <linearGradient id="bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#F3FBF6"/>
       <stop offset="72%" stop-color="#F3FBF6"/>
-      <stop offset="100%" stop-color="#7C3AED" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#16A34A" stop-opacity="0.06"/>
     </linearGradient>
   </defs>
   <rect x="1" y="1" width="1278" height="74" rx="16" fill="#F3FBF6" stroke="#CBEBD7" stroke-width="2"/>
@@ -52,6 +52,6 @@
   
     <rect x="44" y="30" width="14" height="14" rx="3" fill="#16A34A"/>
     <text x="72" y="42" font-size="15" font-weight="700" letter-spacing="1.5">REPOSITORIES // FEATURED GRID</text>
-    <rect class="hd-sq anim-end" x="1096" y="31" width="13" height="13" rx="3" fill="#16A34A" style="animation-delay:0.00s"/><rect class="hd-sq anim-end" x="1114" y="31" width="13" height="13" rx="3" fill="#7C3AED" style="animation-delay:0.08s"/><rect class="hd-sq anim-end" x="1132" y="31" width="13" height="13" rx="3" fill="#16A34A" style="animation-delay:0.16s"/><rect class="hd-sq anim-end" x="1150" y="31" width="13" height="13" rx="3" fill="#7C3AED" style="animation-delay:0.24s"/><rect class="hd-sq anim-end" x="1168" y="31" width="13" height="13" rx="3" fill="#16A34A" style="animation-delay:0.32s"/><rect class="hd-sq anim-end" x="1186" y="31" width="13" height="13" rx="3" fill="#7C3AED" style="animation-delay:0.40s"/><rect class="hd-sq anim-end" x="1204" y="31" width="13" height="13" rx="3" fill="#16A34A" style="animation-delay:0.48s"/><rect class="hd-sq anim-end" x="1222" y="31" width="13" height="13" rx="3" fill="#7C3AED" style="animation-delay:0.56s"/>
+    <rect class="hd-sq anim-end" x="1096" y="31" width="13" height="13" rx="3" fill="#16A34A" style="animation-delay:0.00s"/><rect class="hd-sq anim-end" x="1114" y="31" width="13" height="13" rx="3" fill="#22C55E" style="animation-delay:0.08s"/><rect class="hd-sq anim-end" x="1132" y="31" width="13" height="13" rx="3" fill="#16A34A" style="animation-delay:0.16s"/><rect class="hd-sq anim-end" x="1150" y="31" width="13" height="13" rx="3" fill="#22C55E" style="animation-delay:0.24s"/><rect class="hd-sq anim-end" x="1168" y="31" width="13" height="13" rx="3" fill="#16A34A" style="animation-delay:0.32s"/><rect class="hd-sq anim-end" x="1186" y="31" width="13" height="13" rx="3" fill="#22C55E" style="animation-delay:0.40s"/><rect class="hd-sq anim-end" x="1204" y="31" width="13" height="13" rx="3" fill="#16A34A" style="animation-delay:0.48s"/><rect class="hd-sq anim-end" x="1222" y="31" width="13" height="13" rx="3" fill="#22C55E" style="animation-delay:0.56s"/>
   
 </svg>
