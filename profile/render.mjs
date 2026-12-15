@@ -735,7 +735,7 @@ function renderProjectsHeadingCard({ theme, isDark, fontCss }) {
   const purpleAlt = rTheme.accentAlt;
   let sqs = '';
   for (let i = 0; i < 8; i++) {
-    const color = i % 2 === 0 ? purple : purpleAlt;
+    const color = i % 2 === 0 ? purple : theme.accent;
     sqs += `<rect class="hd-sq anim-end" x="${1096 + i * 18}" y="31" width="13" height="13" rx="3" fill="${color}" style="animation-delay:${(i * 0.08).toFixed(2)}s"/>`;
   }
   const styles = `
@@ -783,7 +783,7 @@ function renderProjectCard({ project, idx, theme, isDark, fontCss }) {
   for (let r = 0; r < 3; r++) {
     for (let c = 0; c < 3; c++) {
       const active = (r + c + idx) % 2 === 0;
-      const color = active ? (c % 2 === 0 ? purple : purpleAlt) : rTheme.squares[0];
+      const color = active ? ((r + c) % 3 === 0 ? theme.accent : c % 2 === 0 ? purple : purpleAlt) : rTheme.squares[0];
       const delay = ((r + c) * 0.12).toFixed(2);
       corner += `<rect class="prj-sq anim-end" x="${548 + c * 15}" y="${28 + r * 15}" width="11" height="11" rx="2.5" fill="${color}" style="animation-delay:${delay}s"/>`;
     }
