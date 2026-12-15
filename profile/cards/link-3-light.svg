@@ -23,7 +23,7 @@
     }
     .muted { fill: #476B56; }
     .accent { fill: #16A34A; }
-    .accent-alt { fill: #22C55E; }
+    .accent-alt { fill: #7C3AED; }
     
     @keyframes lnkPulse {
       0%, 5% { opacity: 0.35; }

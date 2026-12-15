@@ -111,7 +111,7 @@
       "text": "#091E12",
       "secondary": "#476B56",
       "accent": "#16A34A",
-      "accentAlt": "#22C55E",
+      "accentAlt": "#7C3AED",
       "squares": ["#E2F5EA", "#BBF7D0", "#4ADE80", "#16A34A", "#15803D"]
     },
     "dark": {
@@ -120,7 +120,7 @@
       "text": "#ECFDF3",
       "secondary": "#7EB093",
       "accent": "#22C55E",
-      "accentAlt": "#4ADE80",
+      "accentAlt": "#A855F7",
       "squares": ["#0D1F15", "#14532D", "#15803D", "#22C55E", "#4ADE80"]
     }
   }

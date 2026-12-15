@@ -23,7 +23,7 @@
     }
     .muted { fill: #7EB093; }
     .accent { fill: #22C55E; }
-    .accent-alt { fill: #4ADE80; }
+    .accent-alt { fill: #A855F7; }
     
     @keyframes prjPop {
       0%, 5% { opacity: 0.2; }
@@ -42,7 +42,7 @@
   </style>
   <rect x="1" y="1" width="628" height="208" rx="16" fill="#07110B" stroke="#143321" stroke-width="2"/>
   
-    <rect class="prj-sq anim-end" x="548" y="28" width="11" height="11" rx="2.5" fill="#22C55E" style="animation-delay:0.00s"/><rect class="prj-sq anim-end" x="563" y="28" width="11" height="11" rx="2.5" fill="#0D1F15" style="animation-delay:0.12s"/><rect class="prj-sq anim-end" x="578" y="28" width="11" height="11" rx="2.5" fill="#22C55E" style="animation-delay:0.24s"/><rect class="prj-sq anim-end" x="548" y="43" width="11" height="11" rx="2.5" fill="#0D1F15" style="animation-delay:0.12s"/><rect class="prj-sq anim-end" x="563" y="43" width="11" height="11" rx="2.5" fill="#4ADE80" style="animation-delay:0.24s"/><rect class="prj-sq anim-end" x="578" y="43" width="11" height="11" rx="2.5" fill="#0D1F15" style="animation-delay:0.36s"/><rect class="prj-sq anim-end" x="548" y="58" width="11" height="11" rx="2.5" fill="#22C55E" style="animation-delay:0.24s"/><rect class="prj-sq anim-end" x="563" y="58" width="11" height="11" rx="2.5" fill="#0D1F15" style="animation-delay:0.36s"/><rect class="prj-sq anim-end" x="578" y="58" width="11" height="11" rx="2.5" fill="#22C55E" style="animation-delay:0.48s"/>
+    <rect class="prj-sq anim-end" x="548" y="28" width="11" height="11" rx="2.5" fill="#22C55E" style="animation-delay:0.00s"/><rect class="prj-sq anim-end" x="563" y="28" width="11" height="11" rx="2.5" fill="#0D1F15" style="animation-delay:0.12s"/><rect class="prj-sq anim-end" x="578" y="28" width="11" height="11" rx="2.5" fill="#22C55E" style="animation-delay:0.24s"/><rect class="prj-sq anim-end" x="548" y="43" width="11" height="11" rx="2.5" fill="#0D1F15" style="animation-delay:0.12s"/><rect class="prj-sq anim-end" x="563" y="43" width="11" height="11" rx="2.5" fill="#A855F7" style="animation-delay:0.24s"/><rect class="prj-sq anim-end" x="578" y="43" width="11" height="11" rx="2.5" fill="#0D1F15" style="animation-delay:0.36s"/><rect class="prj-sq anim-end" x="548" y="58" width="11" height="11" rx="2.5" fill="#22C55E" style="animation-delay:0.24s"/><rect class="prj-sq anim-end" x="563" y="58" width="11" height="11" rx="2.5" fill="#0D1F15" style="animation-delay:0.36s"/><rect class="prj-sq anim-end" x="578" y="58" width="11" height="11" rx="2.5" fill="#22C55E" style="animation-delay:0.48s"/>
     <text x="34" y="48" font-size="22" font-weight="700">LinkedIn MCP</text>
     <text x="34" y="88" font-size="14" class="muted">Model Context Protocol server for LinkedIn and</text>
     <text x="34" y="110" font-size="14" class="muted">automation profile workflows.</text>

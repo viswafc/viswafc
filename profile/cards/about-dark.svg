@@ -23,7 +23,7 @@
     }
     .muted { fill: #7EB093; }
     .accent { fill: #22C55E; }
-    .accent-alt { fill: #4ADE80; }
+    .accent-alt { fill: #A855F7; }
     
     @keyframes drawLine {
       0%, 3% { stroke-dashoffset: 216; }
@@ -60,7 +60,7 @@
       </g>
     
       <g class="commit-row anim-end" style="animation-delay:0.35s">
-        <rect x="53" y="135" width="14" height="14" rx="3" fill="#4ADE80"/>
+        <rect x="53" y="135" width="14" height="14" rx="3" fill="#A855F7"/>
         <text x="86" y="146" font-size="14" font-weight="700" class="accent-alt">98a3444</text>
         
         <text x="195" y="146" font-size="15">Learning dev and DSA</text>
@@ -68,7 +68,7 @@
       </g>
     
       <g class="commit-row anim-end" style="animation-delay:0.70s">
-        <rect x="53" y="189" width="14" height="14" rx="3" fill="#4ADE80"/>
+        <rect x="53" y="189" width="14" height="14" rx="3" fill="#A855F7"/>
         <text x="86" y="200" font-size="14" font-weight="700" class="accent-alt">081142d</text>
         
         <text x="195" y="200" font-size="15">Shipped Bus Booking &amp; DeepTrace (code profiling platform)</text>
@@ -76,7 +76,7 @@
       </g>
     
       <g class="commit-row anim-end" style="animation-delay:1.05s">
-        <rect x="53" y="243" width="14" height="14" rx="3" fill="#4ADE80"/>
+        <rect x="53" y="243" width="14" height="14" rx="3" fill="#A855F7"/>
         <text x="86" y="254" font-size="14" font-weight="700" class="accent-alt">fd3f6ee</text>
         
         <text x="195" y="254" font-size="15">Started coding journey</text>

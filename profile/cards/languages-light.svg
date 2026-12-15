@@ -23,7 +23,7 @@
     }
     .muted { fill: #476B56; }
     .accent { fill: #16A34A; }
-    .accent-alt { fill: #22C55E; }
+    .accent-alt { fill: #7C3AED; }
     
     @keyframes fillSq {
       0%, 4% { opacity: 0.12; transform: scale(0.5); }
