@@ -40,7 +40,15 @@
       .anim-end { opacity: 1 !important; transform: none !important; }
     }
   </style>
+  <defs>
+    <linearGradient id="bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F3FBF6"/>
+      <stop offset="72%" stop-color="#F3FBF6"/>
+      <stop offset="100%" stop-color="#7C3AED" stop-opacity="0.08"/>
+    </linearGradient>
+  </defs>
   <rect x="1" y="1" width="628" height="208" rx="16" fill="#F3FBF6" stroke="#CBEBD7" stroke-width="2"/>
+  <rect x="1" y="1" width="628" height="208" rx="16" fill="url(#bg-grad)"/>
   
     <rect class="prj-sq anim-end" x="548" y="28" width="11" height="11" rx="2.5" fill="#16A34A" style="animation-delay:0.00s"/><rect class="prj-sq anim-end" x="563" y="28" width="11" height="11" rx="2.5" fill="#E2F5EA" style="animation-delay:0.12s"/><rect class="prj-sq anim-end" x="578" y="28" width="11" height="11" rx="2.5" fill="#16A34A" style="animation-delay:0.24s"/><rect class="prj-sq anim-end" x="548" y="43" width="11" height="11" rx="2.5" fill="#E2F5EA" style="animation-delay:0.12s"/><rect class="prj-sq anim-end" x="563" y="43" width="11" height="11" rx="2.5" fill="#7C3AED" style="animation-delay:0.24s"/><rect class="prj-sq anim-end" x="578" y="43" width="11" height="11" rx="2.5" fill="#E2F5EA" style="animation-delay:0.36s"/><rect class="prj-sq anim-end" x="548" y="58" width="11" height="11" rx="2.5" fill="#16A34A" style="animation-delay:0.24s"/><rect class="prj-sq anim-end" x="563" y="58" width="11" height="11" rx="2.5" fill="#E2F5EA" style="animation-delay:0.36s"/><rect class="prj-sq anim-end" x="578" y="58" width="11" height="11" rx="2.5" fill="#16A34A" style="animation-delay:0.48s"/>
     <text x="34" y="48" font-size="22" font-weight="700">Health Bot</text>

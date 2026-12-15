@@ -46,38 +46,46 @@
       .anim-end { opacity: 1 !important; transform: none !important; }
     }
   </style>
+  <defs>
+    <linearGradient id="bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F3FBF6"/>
+      <stop offset="72%" stop-color="#F3FBF6"/>
+      <stop offset="100%" stop-color="#7C3AED" stop-opacity="0.08"/>
+    </linearGradient>
+  </defs>
   <rect x="1" y="1" width="1278" height="298" rx="16" fill="#F3FBF6" stroke="#CBEBD7" stroke-width="2"/>
+  <rect x="1" y="1" width="1278" height="298" rx="16" fill="url(#bg-grad)"/>
   
     <text x="44" y="44" font-size="14" font-weight="700" class="muted" letter-spacing="1.5">$ git log --graph --oneline</text>
     <line class="branch-line anim-end" x1="60" y1="88" x2="60" y2="250" stroke="#CBEBD7" stroke-width="3" stroke-linecap="round"/>
     
       <g class="commit-row anim-end" style="animation-delay:0.00s">
-        <rect x="53" y="81" width="14" height="14" rx="3" fill="#16A34A"/>
-        <text x="86" y="92" font-size="14" font-weight="700" class="accent-alt">2cf0b46</text>
+        <rect x="53" y="81" width="14" height="14" rx="3" fill="#7C3AED"/>
+        <text x="86" y="92" font-size="14" font-weight="700" class="accent">2cf0b46</text>
         <text x="195" y="92" font-size="13" font-weight="700" class="accent">(HEAD -&gt; main)</text>
         <text x="335" y="92" font-size="15">Building a LinkedIn-based MCP server</text>
         <text x="1230" y="92" font-size="13" class="muted" text-anchor="end">2026-12</text>
       </g>
     
       <g class="commit-row anim-end" style="animation-delay:0.35s">
-        <rect x="53" y="135" width="14" height="14" rx="3" fill="#7C3AED"/>
-        <text x="86" y="146" font-size="14" font-weight="700" class="accent-alt">98a3444</text>
+        <rect x="53" y="135" width="14" height="14" rx="3" fill="#16A34A"/>
+        <text x="86" y="146" font-size="14" font-weight="700" class="accent">98a3444</text>
         
         <text x="195" y="146" font-size="15">Learning dev and DSA</text>
         <text x="1230" y="146" font-size="13" class="muted" text-anchor="end">2026-11</text>
       </g>
     
       <g class="commit-row anim-end" style="animation-delay:0.70s">
-        <rect x="53" y="189" width="14" height="14" rx="3" fill="#7C3AED"/>
-        <text x="86" y="200" font-size="14" font-weight="700" class="accent-alt">081142d</text>
+        <rect x="53" y="189" width="14" height="14" rx="3" fill="#16A34A"/>
+        <text x="86" y="200" font-size="14" font-weight="700" class="accent">081142d</text>
         
         <text x="195" y="200" font-size="15">Shipped Bus Booking &amp; DeepTrace (code profiling platform)</text>
         <text x="1230" y="200" font-size="13" class="muted" text-anchor="end">2025-10</text>
       </g>
     
       <g class="commit-row anim-end" style="animation-delay:1.05s">
-        <rect x="53" y="243" width="14" height="14" rx="3" fill="#7C3AED"/>
-        <text x="86" y="254" font-size="14" font-weight="700" class="accent-alt">fd3f6ee</text>
+        <rect x="53" y="243" width="14" height="14" rx="3" fill="#16A34A"/>
+        <text x="86" y="254" font-size="14" font-weight="700" class="accent">fd3f6ee</text>
         
         <text x="195" y="254" font-size="15">Started coding journey</text>
         <text x="1230" y="254" font-size="13" class="muted" text-anchor="end">2024-01</text>

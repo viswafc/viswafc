@@ -222,7 +222,15 @@ function wrapSvg({ width, height, title, fontCss, styles, body, theme }) {
       .anim-end { opacity: 1 !important; transform: none !important; }
     }
   </style>
+  <defs>
+    <linearGradient id="bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="${theme.card}"/>
+      <stop offset="72%" stop-color="${theme.card}"/>
+      <stop offset="100%" stop-color="${theme.accentAlt}" stop-opacity="0.08"/>
+    </linearGradient>
+  </defs>
   <rect x="1" y="1" width="${width - 2}" height="${height - 2}" rx="16" fill="${theme.card}" stroke="${theme.border}" stroke-width="2"/>
+  <rect x="1" y="1" width="${width - 2}" height="${height - 2}" rx="16" fill="url(#bg-grad)"/>
   ${body}
 </svg>
 `;
@@ -314,7 +322,7 @@ function renderHeaderCard({ config, theme, fontCss }) {
       const nr = r - padRows;
       const isName = nc >= 0 && nc < nameCols.length && nr >= 0 && nr < 7 && nameCols[nc][nr];
       const bgShade = theme.squares[Math.floor(rand() * 2)];
-      const activeShade = (c + r) % 2 === 0 ? theme.accent : theme.accentAlt;
+      const activeShade = (c + r) % 2 === 0 ? theme.accent : theme.squares[4];
       const px = (gridX + c * cellStep).toFixed(1);
       const py = (gridY + r * cellStep).toFixed(1);
       const delay = (c * 0.03 + r * 0.02).toFixed(3);
@@ -371,14 +379,14 @@ function renderAboutCard({ config, theme, fontCss }) {
     const hash = shortHash(`${item.message}-${item.date}`);
     const delay = (idx * 0.35).toFixed(2);
     const isHead = idx === 0;
-    const dotColor = isHead ? theme.accent : theme.accentAlt;
+    const dotColor = isHead ? theme.accentAlt : theme.accent;
     const headBadge = isHead ? `<text x="195" y="${y + 4}" font-size="13" font-weight="700" class="accent">(HEAD -&gt; main)</text>` : '';
     const msgX = isHead ? 335 : 195;
 
     commits += `
       <g class="commit-row anim-end" style="animation-delay:${delay}s">
         <rect x="53" y="${y - 7}" width="14" height="14" rx="3" fill="${dotColor}"/>
-        <text x="86" y="${y + 4}" font-size="14" font-weight="700" class="accent-alt">${hash}</text>
+        <text x="86" y="${y + 4}" font-size="14" font-weight="700" class="accent">${hash}</text>
         ${headBadge}
         <text x="${msgX}" y="${y + 4}" font-size="15">${esc(item.message)}</text>
         <text x="1230" y="${y + 4}" font-size="13" class="muted" text-anchor="end">${esc(item.date)}</text>

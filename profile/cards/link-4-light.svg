@@ -40,7 +40,15 @@
       .anim-end { opacity: 1 !important; transform: none !important; }
     }
   </style>
+  <defs>
+    <linearGradient id="bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F3FBF6"/>
+      <stop offset="72%" stop-color="#F3FBF6"/>
+      <stop offset="100%" stop-color="#7C3AED" stop-opacity="0.08"/>
+    </linearGradient>
+  </defs>
   <rect x="1" y="1" width="298" height="108" rx="16" fill="#F3FBF6" stroke="#CBEBD7" stroke-width="2"/>
+  <rect x="1" y="1" width="298" height="108" rx="16" fill="url(#bg-grad)"/>
   
     <g transform="translate(26, 42)"><svg width="26" height="26" viewBox="0 0 24 24" fill="#7C3AED" xmlns="http://www.w3.org/2000/svg"><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/></svg></g>
     <text x="68" y="48" font-size="18" font-weight="700">Email</text>
