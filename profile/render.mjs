@@ -828,8 +828,9 @@ function renderProjectCard({ project, idx, theme, isDark, fontCss }) {
   });
 }
 
-function renderLinkCard({ link, idx, theme, fontCss }) {
+function renderLinkCard({ link, idx, theme, isDark, fontCss }) {
   const color = idx % 2 === 0 ? theme.accent : theme.accentAlt;
+  const dotPurple = isDark ? '#A855F7' : '#7C3AED';
   const iconSvg = getIconSvg(link.slug, color, 26);
 
   const styles = `
@@ -845,7 +846,7 @@ function renderLinkCard({ link, idx, theme, fontCss }) {
     <g transform="translate(26, 42)">${iconSvg}</g>
     <text x="68" y="48" font-size="18" font-weight="700">${esc(link.name)}</text>
     <text x="68" y="74" font-size="13" class="muted">${esc(link.handle)}</text>
-    <rect class="lnk-dot anim-end" x="266" y="20" width="12" height="12" rx="3" fill="${color}"/>
+    <rect class="lnk-dot anim-end" x="266" y="20" width="12" height="12" rx="3" fill="${dotPurple}"/>
   `;
 
   return wrapSvg({
@@ -1077,7 +1078,7 @@ async function main() {
     });
 
     config.links.forEach((link, idx) => {
-      files[`link-${idx + 1}-${mode}.svg`] = renderLinkCard({ link, idx, theme, fontCss });
+      files[`link-${idx + 1}-${mode}.svg`] = renderLinkCard({ link, idx, theme, isDark, fontCss });
     });
 
     for (const [name, content] of Object.entries(files)) {
