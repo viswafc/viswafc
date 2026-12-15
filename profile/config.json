@@ -1,0 +1,127 @@
+{
+  "username": "viswafc",
+  "shortName": "Viswa AG",
+  "role": "Developer enthusiast & college student",
+  "location": "Vellakovil, Tamil Nadu, India",
+  "about": [
+    {
+      "message": "Building a LinkedIn-based MCP server",
+      "date": "2026-12"
+    },
+    {
+      "message": "Learning dev and DSA",
+      "date": "2026-11"
+    },
+    {
+      "message": "Shipped Bus Booking & DeepTrace (code profiling platform)",
+      "date": "2025-10"
+    },
+    {
+      "message": "Started coding journey",
+      "date": "2024-01"
+    }
+  ],
+  "stack": [
+    { "name": "Java", "slug": "openjdk" },
+    { "name": "Python", "slug": "python" },
+    { "name": "C++", "slug": "cplusplus" },
+    { "name": "C", "slug": "c" },
+    { "name": "Node.js", "slug": "nodedotjs" },
+    { "name": "JavaScript", "slug": "javascript" },
+    { "name": "TypeScript", "slug": "typescript" },
+    { "name": "Git", "slug": "git" },
+    { "name": "GitHub", "slug": "github" },
+    { "name": "HTML5", "slug": "html5" },
+    { "name": "CSS3", "slug": "css" },
+    { "name": "React", "slug": "react" },
+    { "name": "Docker", "slug": "docker" },
+    { "name": "Linux", "slug": "linux" },
+    { "name": "PostgreSQL", "slug": "postgresql" },
+    { "name": "VS Code", "slug": "visualstudiocode" }
+  ],
+  "projects": [
+    {
+      "name": "LinkedIn MCP",
+      "url": "https://github.com/viswafc/linkedin-mcp",
+      "description": "Model Context Protocol server for LinkedIn automation and profile workflows.",
+      "language": "TypeScript",
+      "tags": ["mcp", "linkedin", "ai"]
+    },
+    {
+      "name": "DeepTrace",
+      "url": "https://github.com/viswafc/DeepTrace",
+      "description": "Code profiling and execution tracing platform for spotting performance bottlenecks.",
+      "language": "Python",
+      "tags": ["profiling", "devtools", "analytics"]
+    },
+    {
+      "name": "Health Bot",
+      "url": "https://github.com/viswafc/Health-Bot",
+      "description": "Intelligent health assistant bot for symptom guidance and daily wellness tracking.",
+      "language": "Python",
+      "tags": ["ai", "chatbot", "healthcare"]
+    },
+    {
+      "name": "ByteCraft",
+      "url": "https://github.com/viswafc/ByteCraft",
+      "description": "Modular developer toolkit and CLI utilities built for rapid prototyping.",
+      "language": "JavaScript",
+      "tags": ["cli", "tooling", "nodejs"]
+    }
+  ],
+  "links": [
+    {
+      "name": "LinkedIn",
+      "handle": "/in/viswafc",
+      "url": "https://www.linkedin.com/in/viswafc",
+      "slug": "linkedin"
+    },
+    {
+      "name": "GitHub",
+      "handle": "@viswafc",
+      "url": "https://github.com/viswafc",
+      "slug": "github"
+    },
+    {
+      "name": "LeetCode",
+      "handle": "u/viswafc",
+      "url": "https://leetcode.com/u/viswafc/",
+      "slug": "leetcode"
+    },
+    {
+      "name": "Email",
+      "handle": "viswafc29@gmail.com",
+      "url": "mailto:viswafc29@gmail.com",
+      "slug": "gmail"
+    }
+  ],
+  "avatar": {
+    "file": "profile/avatar.jpg",
+    "crop": {
+      "left": 0.56,
+      "top": 0.41,
+      "width": 0.34,
+      "height": 0.226
+    }
+  },
+  "colors": {
+    "light": {
+      "card": "#F3FBF6",
+      "border": "#CBEBD7",
+      "text": "#091E12",
+      "secondary": "#476B56",
+      "accent": "#16A34A",
+      "accentAlt": "#22C55E",
+      "squares": ["#E2F5EA", "#BBF7D0", "#4ADE80", "#16A34A", "#15803D"]
+    },
+    "dark": {
+      "card": "#07110B",
+      "border": "#143321",
+      "text": "#ECFDF3",
+      "secondary": "#7EB093",
+      "accent": "#22C55E",
+      "accentAlt": "#4ADE80",
+      "squares": ["#0D1F15", "#14532D", "#15803D", "#22C55E", "#4ADE80"]
+    }
+  }
+}
