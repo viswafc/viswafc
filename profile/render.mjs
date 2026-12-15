@@ -708,10 +708,12 @@ function renderStreakCard({ data, theme, fontCss }) {
   });
 }
 
-function renderProjectsHeadingCard({ theme, fontCss }) {
+function renderProjectsHeadingCard({ theme, isDark, fontCss }) {
+  const purple = isDark ? '#A855F7' : '#7C3AED';
+  const purpleAlt = isDark ? '#C084FC' : '#9333EA';
   let sqs = '';
   for (let i = 0; i < 8; i++) {
-    const color = i % 2 === 0 ? theme.accent : theme.accentAlt;
+    const color = i % 2 === 0 ? purple : purpleAlt;
     sqs += `<rect class="hd-sq anim-end" x="${1096 + i * 18}" y="31" width="13" height="13" rx="3" fill="${color}" style="animation-delay:${(i * 0.08).toFixed(2)}s"/>`;
   }
   const styles = `
@@ -723,7 +725,7 @@ function renderProjectsHeadingCard({ theme, fontCss }) {
     .hd-sq { animation: hdPop 12s ease-in-out infinite; }
   `;
   const body = `
-    <rect x="44" y="30" width="14" height="14" rx="3" fill="${theme.accent}"/>
+    <rect x="44" y="30" width="14" height="14" rx="3" fill="${purple}"/>
     <text x="72" y="42" font-size="15" font-weight="700" letter-spacing="1.5">REPOSITORIES // FEATURED GRID</text>
     ${sqs}
   `;
@@ -738,15 +740,17 @@ function renderProjectsHeadingCard({ theme, fontCss }) {
   });
 }
 
-function renderProjectCard({ project, idx, theme, fontCss }) {
-  const langColor = theme.accent;
+function renderProjectCard({ project, idx, theme, isDark, fontCss }) {
+  const purple = isDark ? '#A855F7' : '#7C3AED';
+  const purpleAlt = isDark ? '#C084FC' : '#9333EA';
+  const langColor = purple;
   let tagsSvg = '';
   let tx = 34;
   project.tags.slice(0, 3).forEach((tag) => {
     const w = tag.length * 8.5 + 22;
     tagsSvg += `
-      <rect x="${tx}" y="156" width="${w}" height="26" rx="6" fill="${theme.squares[0]}" stroke="${theme.border}"/>
-      <text x="${tx + w / 2}" y="173" font-size="12" class="muted" text-anchor="middle">#${esc(tag)}</text>
+      <rect x="${tx}" y="156" width="${w}" height="26" rx="6" fill="${theme.squares[0]}" stroke="${purple}" stroke-opacity="0.45"/>
+      <text x="${tx + w / 2}" y="173" font-size="12" fill="${purpleAlt}" text-anchor="middle">#${esc(tag)}</text>
     `;
     tx += w + 10;
   });
@@ -756,7 +760,7 @@ function renderProjectCard({ project, idx, theme, fontCss }) {
   for (let r = 0; r < 3; r++) {
     for (let c = 0; c < 3; c++) {
       const active = (r + c + idx) % 2 === 0;
-      const color = active ? (c % 2 === 0 ? theme.accent : theme.accentAlt) : theme.squares[0];
+      const color = active ? (c % 2 === 0 ? purple : purpleAlt) : theme.squares[0];
       const delay = ((r + c) * 0.12).toFixed(2);
       corner += `<rect class="prj-sq anim-end" x="${548 + c * 15}" y="${28 + r * 15}" width="11" height="11" rx="2.5" fill="${color}" style="animation-delay:${delay}s"/>`;
     }
@@ -1041,12 +1045,12 @@ async function main() {
       [`stats-${mode}.svg`]: renderStatsCard({ data, theme, fontCss }),
       [`languages-${mode}.svg`]: renderLanguagesCard({ data, theme, fontCss }),
       [`streak-${mode}.svg`]: renderStreakCard({ data, theme, fontCss }),
-      [`projects-heading-${mode}.svg`]: renderProjectsHeadingCard({ theme, fontCss }),
+      [`projects-heading-${mode}.svg`]: renderProjectsHeadingCard({ theme, isDark, fontCss }),
       [`footer-${mode}.svg`]: renderFooterCard({ theme, fontCss })
     };
 
     config.projects.forEach((project, idx) => {
-      files[`project-${idx + 1}-${mode}.svg`] = renderProjectCard({ project, idx, theme, fontCss });
+      files[`project-${idx + 1}-${mode}.svg`] = renderProjectCard({ project, idx, theme, isDark, fontCss });
     });
 
     config.links.forEach((link, idx) => {
