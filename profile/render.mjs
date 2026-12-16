@@ -451,30 +451,32 @@ function renderLinkCard({ link, idx, theme, fontCss }) {
   });
 }
 
-function pictureHtml(baseName, alt, widthAttr) {
-  return `<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/${baseName}-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/${baseName}-light.svg"><img alt="${esc(alt)}" src="profile/cards/${baseName}-dark.svg" width="${widthAttr}"></picture>`;
+function pictureHtml(baseName, alt, widthAttr, hashes = {}) {
+  const dv = hashes[`${baseName}-dark.svg`] ? `?v=${hashes[`${baseName}-dark.svg`]}` : '';
+  const lv = hashes[`${baseName}-light.svg`] ? `?v=${hashes[`${baseName}-light.svg`]}` : '';
+  return `<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/${baseName}-dark.svg${dv}"><source media="(prefers-color-scheme: light)" srcset="profile/cards/${baseName}-light.svg${lv}"><img alt="${esc(alt)}" src="profile/cards/${baseName}-dark.svg${dv}" width="${widthAttr}"></picture>`;
 }
 
-function buildReadme(config) {
+function buildReadme(config, hashes = {}) {
   const projectLinks = config.projects.map(
-    (p, i) => `<a href="${esc(p.url)}">${pictureHtml(`project-${i + 1}`, `${p.folio}: ${p.name}`, '49%')}</a>`
+    (p, i) => `<a href="${esc(p.url)}">${pictureHtml(`project-${i + 1}`, `${p.folio}: ${p.name}`, '49%', hashes)}</a>`
   );
   const linkBtns = config.links
-    .map((l, i) => `<a href="${esc(l.url)}">${pictureHtml(`link-${i + 1}`, `${l.name} (${l.handle})`, '23%')}</a>`)
+    .map((l, i) => `<a href="${esc(l.url)}">${pictureHtml(`link-${i + 1}`, `${l.name} (${l.handle})`, '23%', hashes)}</a>`)
     .join(' ');
 
   return `<p align="center">
-  ${pictureHtml('hero', `${config.shortName} - ${config.tagline}`, '100%')}
+  ${pictureHtml('hero', `${config.shortName} - ${config.tagline}`, '100%', hashes)}
 </p>
 
 <p align="left">
-  <a href="https://github.com/${esc(config.username)}">${pictureHtml('pill-1', `@${config.username}`, '15%')}</a>
-  <a href="${esc(config.projects[0].url)}">${pictureHtml('pill-2', config.projects[0].name, '33%')}</a>
-  <a href="https://github.com/${esc(config.username)}?tab=repositories">${pictureHtml('pill-3', 'Repositories', '21%')}</a>
+  <a href="https://github.com/${esc(config.username)}">${pictureHtml('pill-1', `@${config.username}`, '15%', hashes)}</a>
+  <a href="${esc(config.projects[0].url)}">${pictureHtml('pill-2', config.projects[0].name, '33%', hashes)}</a>
+  <a href="https://github.com/${esc(config.username)}?tab=repositories">${pictureHtml('pill-3', 'Repositories', '21%', hashes)}</a>
 </p>
 
 <p align="center">
-  ${pictureHtml('projects-heading', 'Selected Repositories', '100%')}
+  ${pictureHtml('projects-heading', 'Selected Repositories', '100%', hashes)}
 </p>
 
 <p align="center">
@@ -488,11 +490,11 @@ function buildReadme(config) {
 </p>
 
 <p align="center">
-  ${pictureHtml('activity-heading', 'Contribution Activity', '100%')}
+  ${pictureHtml('activity-heading', 'Contribution Activity', '100%', hashes)}
 </p>
 
 <p align="center">
-  ${pictureHtml('shooter', 'Contribution Activity Space Shooter', '100%')}
+  ${pictureHtml('shooter', 'Contribution Activity Space Shooter', '100%', hashes)}
 </p>
 
 <p align="center">
@@ -591,6 +593,7 @@ async function main() {
   const firstRepoStars = data.repoMap?.[config.projects[0].name]?.stars ?? config.projects[0].stars ?? 0;
 
   const writes = [];
+  const fileHashes = {};
   for (const mode of ['light', 'dark']) {
     const theme = config.colors[mode];
     const files = {
@@ -612,11 +615,12 @@ async function main() {
     });
 
     for (const [name, content] of Object.entries(files)) {
+      fileHashes[name] = crypto.createHash('sha1').update(content).digest('hex').slice(0, 8);
       writes.push(fs.writeFile(path.join(CARDS_DIR, name), content, 'utf8'));
     }
   }
 
-  writes.push(fs.writeFile(README_PATH, buildReadme(config), 'utf8'));
+  writes.push(fs.writeFile(README_PATH, buildReadme(config, fileHashes), 'utf8'));
   writes.push(fs.writeFile(PREVIEW_PATH, buildPreviewHtml(config), 'utf8'));
   await Promise.all(writes);
 
