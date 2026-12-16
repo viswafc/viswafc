@@ -1,72 +1,51 @@
 {
   "username": "viswafc",
-  "shortName": "Viswa AG",
-  "role": "Developer enthusiast & college student",
-  "location": "Vellakovil, Tamil Nadu, India",
-  "about": [
-    {
-      "message": "Building a LinkedIn-based MCP server",
-      "date": "2026-12"
-    },
-    {
-      "message": "Learning dev and DSA",
-      "date": "2026-11"
-    },
-    {
-      "message": "Shipped Bus Booking & DeepTrace (code profiling platform)",
-      "date": "2025-10"
-    },
-    {
-      "message": "Started coding journey",
-      "date": "2024-01"
-    }
-  ],
-  "stack": [
-    { "name": "Java", "slug": "openjdk" },
-    { "name": "Python", "slug": "python" },
-    { "name": "C++", "slug": "cplusplus" },
-    { "name": "C", "slug": "c" },
-    { "name": "Node.js", "slug": "nodedotjs" },
-    { "name": "JavaScript", "slug": "javascript" },
-    { "name": "TypeScript", "slug": "typescript" },
-    { "name": "Git", "slug": "git" },
-    { "name": "GitHub", "slug": "github" },
-    { "name": "HTML5", "slug": "html5" },
-    { "name": "CSS3", "slug": "css" },
-    { "name": "React", "slug": "react" },
-    { "name": "Docker", "slug": "docker" },
-    { "name": "Linux", "slug": "linux" },
-    { "name": "PostgreSQL", "slug": "postgresql" },
-    { "name": "VS Code", "slug": "visualstudiocode" }
-  ],
+  "shortName": "viswafc",
+  "displayName": "VISWA AG",
+  "location": "TAMILNADU, INDIA",
+  "tagline": "Addicted to DEVELOPMENT and INNOVATION ( ;",
+  "stackLine": "TypeScript · JavaScript · Python",
+  "sealLabel": "SEAL · 06",
   "projects": [
     {
-      "name": "LinkedIn MCP",
-      "url": "https://github.com/viswafc/linkedin-mcp",
-      "description": "Model Context Protocol server for LinkedIn automation and profile workflows.",
+      "folio": "FOLIO I",
+      "name": "LINKEDIN-MCP-BY-VISWA",
+      "url": "https://github.com/viswafc/LINKEDIN-MCP-BY-VISWA",
+      "description": "Open-source TypeScript repository by @viswafc.",
       "language": "TypeScript",
-      "tags": ["mcp", "linkedin", "ai"]
+      "stars": 0,
+      "forks": 0,
+      "accentKey": "coral"
     },
     {
-      "name": "DeepTrace",
-      "url": "https://github.com/viswafc/DeepTrace",
-      "description": "Code profiling and execution tracing platform for spotting performance bottlenecks.",
-      "language": "Python",
-      "tags": ["profiling", "devtools", "analytics"]
+      "folio": "FOLIO II",
+      "name": "Bus_booking_internship",
+      "url": "https://github.com/viswafc/Bus_booking_internship",
+      "description": "this is a project I Built in my internship period on June - July 2026",
+      "language": "Java",
+      "stars": 1,
+      "forks": 0,
+      "accentKey": "teal"
     },
     {
-      "name": "Health Bot",
-      "url": "https://github.com/viswafc/Health-Bot",
-      "description": "Intelligent health assistant bot for symptom guidance and daily wellness tracking.",
-      "language": "Python",
-      "tags": ["ai", "chatbot", "healthcare"]
+      "folio": "FOLIO III",
+      "name": "LEETCODE-dailysprint",
+      "url": "https://github.com/viswafc/LEETCODE-dailysprint",
+      "description": "Open-source Java repository by @viswafc.",
+      "language": "Java",
+      "stars": 0,
+      "forks": 0,
+      "accentKey": "gold"
     },
     {
-      "name": "ByteCraft",
-      "url": "https://github.com/viswafc/ByteCraft",
-      "description": "Modular developer toolkit and CLI utilities built for rapid prototyping.",
-      "language": "JavaScript",
-      "tags": ["cli", "tooling", "nodejs"]
+      "folio": "FOLIO IV",
+      "name": "JARWIS_OPEN",
+      "url": "https://github.com/viswafc/JARWIS_OPEN",
+      "description": "Open-source TypeScript repository by @viswafc.",
+      "language": "TypeScript",
+      "stars": 0,
+      "forks": 0,
+      "accentKey": "gold"
     }
   ],
   "links": [
@@ -106,22 +85,26 @@
   },
   "colors": {
     "light": {
-      "card": "#F3FBF6",
-      "border": "#CBEBD7",
-      "text": "#091E12",
-      "secondary": "#476B56",
-      "accent": "#16A34A",
-      "accentAlt": "#22C55E",
-      "squares": ["#E2F5EA", "#BBF7D0", "#4ADE80", "#16A34A", "#15803D"]
+      "card": "#FAF6F0",
+      "surface": "#F2ECE3",
+      "border": "#DED6CA",
+      "text": "#1C1815",
+      "secondary": "#6E655B",
+      "coral": "#D94A42",
+      "teal": "#2F8A86",
+      "gold": "#B88428",
+      "squares": ["#EAE4DA", "#C9C0B4", "#9A9185", "#6B6359", "#1C1815"]
     },
     "dark": {
-      "card": "#07110B",
-      "border": "#143321",
-      "text": "#ECFDF3",
-      "secondary": "#7EB093",
-      "accent": "#22C55E",
-      "accentAlt": "#4ADE80",
-      "squares": ["#0D1F15", "#14532D", "#15803D", "#22C55E", "#4ADE80"]
+      "card": "#171412",
+      "surface": "#211D19",
+      "border": "#302A24",
+      "text": "#F5EFE6",
+      "secondary": "#9A9185",
+      "coral": "#E05A52",
+      "teal": "#4FA8A4",
+      "gold": "#D4A14A",
+      "squares": ["#23201C", "#3A342D", "#5E554B", "#9A9185", "#F5EFE6"]
     }
   }
 }

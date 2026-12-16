@@ -3,71 +3,51 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Viswa AG — GitHub Profile Preview</title>
+  <title>viswafc — Monograph Profile Preview</title>
   <style>
-    body { margin: 0; font-family: system-ui, sans-serif; background: #18181b; color: #f4f4f5; padding: 24px; }
-    .controls { max-width: 920px; margin: 0 auto 20px; display: flex; gap: 12px; align-items: center; }
-    button { padding: 8px 16px; border-radius: 8px; border: 1px solid #3f3f46; background: #27272a; color: #fff; cursor: pointer; font-weight: 600; }
-    button.active { background: #10b981; border-color: #10b981; color: #052e16; }
-    .readme-frame { max-width: 896px; margin: 0 auto 40px; padding: 28px; border-radius: 12px; display: flex; flex-direction: column; gap: 12px; }
-    .readme-frame.dark { background: #0d1117; border: 1px solid #30363d; }
-    .readme-frame.light { background: #ffffff; border: 1px solid #d0d7de; color: #1f2328; }
-    .badge { font-size: 12px; font-weight: 700; opacity: 0.7; letter-spacing: 0.08em; margin-bottom: 4px; }
+    body { margin: 0; font-family: system-ui, sans-serif; background: #0d0e11; color: #f5efe6; padding: 24px; }
+    .readme-frame { max-width: 896px; margin: 0 auto 32px; padding: 28px; border-radius: 12px; display: flex; flex-direction: column; gap: 14px; }
+    .readme-frame.dark { background: #101113; border: 1px solid #262320; }
+    .readme-frame.light { background: #ffffff; border: 1px solid #d0d7de; }
     img.full { width: 100%; height: auto; display: block; }
-    .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .pills { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .pills img { height: 34px; width: auto; }
+    .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
     .pair img, .pair a img { width: 100%; height: auto; display: block; }
     .links-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
     .links-row img { width: 100%; height: auto; display: block; }
-    .hidden { display: none; }
   </style>
 </head>
 <body>
-  <div class="controls">
-    <strong>Profile Preview:</strong>
-    <button id="btn-dark" class="active" onclick="show('dark')">Dark Mode</button>
-    <button id="btn-light" onclick="show('light')">Light Mode</button>
-    <button id="btn-both" onclick="show('both')">Both</button>
-  </div>
-  <div id="wrap-dark">
+  
       <div class="readme-frame dark">
-        <div class="badge">DARK MODE PREVIEW (GitHub README width: 896px)</div>
-        <img class="full" src="cards/header-dark.svg" alt="Header" />
-        <img class="full" src="cards/about-dark.svg" alt="About" />
-        <img class="full" src="cards/stack-dark.svg" alt="Stack" />
-        <div class="pair">
-          <img src="cards/stats-dark.svg" alt="Stats" />
-          <img src="cards/languages-dark.svg" alt="Languages" />
+        <img class="full" src="cards/hero-dark.svg" alt="Hero" />
+        <div class="pills">
+          <img src="cards/pill-1-dark.svg" alt="User Pill" />
+          <img src="cards/pill-2-dark.svg" alt="Featured Repo Pill" />
+          <img src="cards/pill-3-dark.svg" alt="Repos Count Pill" />
         </div>
-        <img class="full" src="cards/streak-dark.svg" alt="Streak" />
-        <img class="full" src="cards/projects-heading-dark.svg" alt="Repositories" />
-        <div class="pair"><a href="https://github.com/viswafc/linkedin-mcp" target="_blank"><img src="cards/project-1-dark.svg" alt="LinkedIn MCP" /></a><a href="https://github.com/viswafc/DeepTrace" target="_blank"><img src="cards/project-2-dark.svg" alt="DeepTrace" /></a><a href="https://github.com/viswafc/Health-Bot" target="_blank"><img src="cards/project-3-dark.svg" alt="Health Bot" /></a><a href="https://github.com/viswafc/ByteCraft" target="_blank"><img src="cards/project-4-dark.svg" alt="ByteCraft" /></a></div>
+        <img class="full" src="cards/projects-heading-dark.svg" alt="Selected Repositories" />
+        <div class="pair"><a href="https://github.com/viswafc/LINKEDIN-MCP-BY-VISWA" target="_blank"><img src="cards/project-1-dark.svg" alt="LINKEDIN-MCP-BY-VISWA" /></a><a href="https://github.com/viswafc/Bus_booking_internship" target="_blank"><img src="cards/project-2-dark.svg" alt="Bus_booking_internship" /></a><a href="https://github.com/viswafc/LEETCODE-dailysprint" target="_blank"><img src="cards/project-3-dark.svg" alt="LEETCODE-dailysprint" /></a><a href="https://github.com/viswafc/JARWIS_OPEN" target="_blank"><img src="cards/project-4-dark.svg" alt="JARWIS_OPEN" /></a></div>
+        <img class="full" src="cards/activity-heading-dark.svg" alt="Contribution Activity" />
+        <img class="full" src="cards/shooter-dark.svg" alt="Space Shooter" />
         <div class="links-row"><a href="https://www.linkedin.com/in/viswafc" target="_blank"><img src="cards/link-1-dark.svg" alt="LinkedIn" /></a><a href="https://github.com/viswafc" target="_blank"><img src="cards/link-2-dark.svg" alt="GitHub" /></a><a href="https://leetcode.com/u/viswafc/" target="_blank"><img src="cards/link-3-dark.svg" alt="LeetCode" /></a><a href="mailto:viswafc29@gmail.com" target="_blank"><img src="cards/link-4-dark.svg" alt="Email" /></a></div>
-        <img class="full" src="cards/footer-dark.svg" alt="Footer" />
       </div>
-    </div>
-  <div id="wrap-light" class="hidden">
+    
+  
       <div class="readme-frame light">
-        <div class="badge">LIGHT MODE PREVIEW (GitHub README width: 896px)</div>
-        <img class="full" src="cards/header-light.svg" alt="Header" />
-        <img class="full" src="cards/about-light.svg" alt="About" />
-        <img class="full" src="cards/stack-light.svg" alt="Stack" />
-        <div class="pair">
-          <img src="cards/stats-light.svg" alt="Stats" />
-          <img src="cards/languages-light.svg" alt="Languages" />
+        <img class="full" src="cards/hero-light.svg" alt="Hero" />
+        <div class="pills">
+          <img src="cards/pill-1-light.svg" alt="User Pill" />
+          <img src="cards/pill-2-light.svg" alt="Featured Repo Pill" />
+          <img src="cards/pill-3-light.svg" alt="Repos Count Pill" />
         </div>
-        <img class="full" src="cards/streak-light.svg" alt="Streak" />
-        <img class="full" src="cards/projects-heading-light.svg" alt="Repositories" />
-        <div class="pair"><a href="https://github.com/viswafc/linkedin-mcp" target="_blank"><img src="cards/project-1-light.svg" alt="LinkedIn MCP" /></a><a href="https://github.com/viswafc/DeepTrace" target="_blank"><img src="cards/project-2-light.svg" alt="DeepTrace" /></a><a href="https://github.com/viswafc/Health-Bot" target="_blank"><img src="cards/project-3-light.svg" alt="Health Bot" /></a><a href="https://github.com/viswafc/ByteCraft" target="_blank"><img src="cards/project-4-light.svg" alt="ByteCraft" /></a></div>
+        <img class="full" src="cards/projects-heading-light.svg" alt="Selected Repositories" />
+        <div class="pair"><a href="https://github.com/viswafc/LINKEDIN-MCP-BY-VISWA" target="_blank"><img src="cards/project-1-light.svg" alt="LINKEDIN-MCP-BY-VISWA" /></a><a href="https://github.com/viswafc/Bus_booking_internship" target="_blank"><img src="cards/project-2-light.svg" alt="Bus_booking_internship" /></a><a href="https://github.com/viswafc/LEETCODE-dailysprint" target="_blank"><img src="cards/project-3-light.svg" alt="LEETCODE-dailysprint" /></a><a href="https://github.com/viswafc/JARWIS_OPEN" target="_blank"><img src="cards/project-4-light.svg" alt="JARWIS_OPEN" /></a></div>
+        <img class="full" src="cards/activity-heading-light.svg" alt="Contribution Activity" />
+        <img class="full" src="cards/shooter-light.svg" alt="Space Shooter" />
         <div class="links-row"><a href="https://www.linkedin.com/in/viswafc" target="_blank"><img src="cards/link-1-light.svg" alt="LinkedIn" /></a><a href="https://github.com/viswafc" target="_blank"><img src="cards/link-2-light.svg" alt="GitHub" /></a><a href="https://leetcode.com/u/viswafc/" target="_blank"><img src="cards/link-3-light.svg" alt="LeetCode" /></a><a href="mailto:viswafc29@gmail.com" target="_blank"><img src="cards/link-4-light.svg" alt="Email" /></a></div>
-        <img class="full" src="cards/footer-light.svg" alt="Footer" />
       </div>
-    </div>
-  <script>
-    function show(mode) {
-      document.getElementById('wrap-dark').classList.toggle('hidden', mode === 'light');
-      document.getElementById('wrap-light').classList.toggle('hidden', mode === 'dark');
-      ['dark','light','both'].forEach(m => document.getElementById('btn-' + m).classList.toggle('active', m === mode));
-    }
-  </script>
+    
 </body>
 </html>

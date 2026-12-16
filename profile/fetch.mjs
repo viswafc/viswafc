@@ -37,7 +37,13 @@ query($login: String!) {
       totalCount
       nodes {
         name
+        description
+        url
         stargazerCount
+        forkCount
+        primaryLanguage {
+          name
+        }
         languages(first: 10, orderBy: { field: SIZE, direction: DESC }) {
           edges {
             size
@@ -53,57 +59,10 @@ query($login: String!) {
 }
 `;
 
-function computeStreaks(days) {
-  let longest = 0;
-  let longestStart = null;
-  let longestEnd = null;
-  let run = 0;
-  let runStart = null;
-
-  for (const d of days) {
-    if (d.contributionCount > 0) {
-      if (run === 0) runStart = d.date;
-      run += 1;
-      if (run > longest) {
-        longest = run;
-        longestStart = runStart;
-        longestEnd = d.date;
-      }
-    } else {
-      run = 0;
-      runStart = null;
-    }
-  }
-
-  // Current streak: count backwards from today (or yesterday if today is 0)
-  let current = 0;
-  let currentStart = null;
-  let currentEnd = null;
-  if (days.length > 0) {
-    let idx = days.length - 1;
-    if (days[idx].contributionCount === 0 && idx > 0 && days[idx - 1].contributionCount > 0) {
-      idx -= 1;
-    }
-    if (days[idx].contributionCount > 0) {
-      currentEnd = days[idx].date;
-      while (idx >= 0 && days[idx].contributionCount > 0) {
-        currentStart = days[idx].date;
-        current += 1;
-        idx -= 1;
-      }
-    }
-  }
-
-  return {
-    current: { count: current, start: currentStart, end: currentEnd },
-    longest: { count: longest, start: longestStart, end: longestEnd }
-  };
-}
-
 async function main() {
   const token = process.env.GITHUB_TOKEN;
   if (!token) {
-    console.log('No GITHUB_TOKEN found; skipping GitHub GraphQL fetch. Renderer will use sample data.');
+    console.log('No GITHUB_TOKEN found; skipping GitHub GraphQL fetch. Renderer will use sample/config data.');
     return;
   }
 
@@ -136,14 +95,19 @@ async function main() {
   }
 
   const cc = user.contributionsCollection;
-  const weeks = cc.contributionCalendar.weeks;
-  const days = weeks.flatMap((w) => w.contributionDays);
-  const streaks = computeStreaks(days);
-
   let totalStars = 0;
   const langTotals = new Map();
+  const repoMap = {};
+
   for (const repo of user.repositories.nodes) {
     totalStars += repo.stargazerCount;
+    repoMap[repo.name] = {
+      stars: repo.stargazerCount,
+      forks: repo.forkCount,
+      description: repo.description,
+      language: repo.primaryLanguage?.name || null,
+      url: repo.url
+    };
     for (const edge of repo.languages.edges) {
       const prev = langTotals.get(edge.node.name) || { name: edge.node.name, color: edge.node.color, size: 0 };
       prev.size += edge.size;
@@ -156,7 +120,7 @@ async function main() {
     .sort((a, b) => b.size - a.size)
     .map((l) => ({
       name: l.name,
-      color: l.color || '#10B981',
+      color: l.color || '#E05A52',
       size: l.size,
       percent: totalLangBytes > 0 ? Math.round((l.size / totalLangBytes) * 1000) / 10 : 0
     }));
@@ -174,10 +138,10 @@ async function main() {
     },
     calendar: {
       totalContributions: cc.contributionCalendar.totalContributions,
-      weeks
+      weeks: cc.contributionCalendar.weeks
     },
-    streaks,
-    languages
+    languages,
+    repoMap
   };
 
   await fs.mkdir(DATA_DIR, { recursive: true });
