@@ -167,7 +167,7 @@ function wrapSvg({ width, height, title, fontCss, styles = '', body, theme, radi
 `;
 }
 
-function renderHeroCard({ config, data, theme, avatarDataUri, fontCss }) {
+function renderHeroCard({ config, data, theme, fontCss }) {
   const reposCount = data.stats?.repos ?? 18;
   const starsCount = data.stats?.stars ?? 1;
   const followersCount = data.followers ?? 1;
@@ -177,12 +177,6 @@ function renderHeroCard({ config, data, theme, avatarDataUri, fontCss }) {
     : config.stackLine;
 
   const body = `
-    <defs>
-      <clipPath id="avatar-clip">
-        <circle cx="995" cy="148" r="64"/>
-      </clipPath>
-    </defs>
-
     <!-- Subtle organic wave in bottom right of upper hero -->
     <path d="M 740 278 Q 860 220 980 250 T 1278 215 L 1278 278 Z" fill="${theme.surface}" opacity="0.55"/>
 
@@ -199,15 +193,11 @@ function renderHeroCard({ config, data, theme, avatarDataUri, fontCss }) {
     <text x="28" y="194" font-size="19" class="serif-italic" opacity="0.92">${esc(config.tagline)}</text>
     <text x="28" y="252" font-size="12" class="mono muted">STACK · <tspan fill="${theme.text}">${esc(stackLine)}</tspan></text>
 
-    <!-- Right portrait + coral seal stamp -->
-    <circle cx="995" cy="148" r="67" fill="none" stroke="${theme.coral}" stroke-width="1.5" stroke-opacity="0.7"/>
-    <image href="${avatarDataUri}" x="931" y="84" width="128" height="128" clip-path="url(#avatar-clip)" preserveAspectRatio="xMidYMid slice"/>
-
     <!-- Coral Seal Stamp -->
-    <rect x="1124" y="96" width="76" height="76" rx="6" fill="${theme.coral}"/>
-    <rect x="1132" y="104" width="60" height="60" rx="3" fill="none" stroke="${theme.card}" stroke-width="2"/>
-    <path d="M1146 118 H1178 M1162 118 V150 M1146 134 H1178 M1146 150 H1162" stroke="${theme.card}" stroke-width="2.6" stroke-linecap="round"/>
-    <text x="1162" y="194" font-size="10" font-weight="700" class="mono" fill="${theme.coral}" text-anchor="middle" letter-spacing="1.5">${esc(config.sealLabel)}</text>
+    <rect x="1144" y="92" width="76" height="76" rx="6" fill="${theme.coral}"/>
+    <rect x="1152" y="100" width="60" height="60" rx="3" fill="none" stroke="${theme.card}" stroke-width="2"/>
+    <path d="M1166 114 H1198 M1182 114 V146 M1166 130 H1198 M1166 146 H1182" stroke="${theme.card}" stroke-width="2.6" stroke-linecap="round"/>
+    <text x="1182" y="190" font-size="10" font-weight="700" class="mono" fill="${theme.coral}" text-anchor="middle" letter-spacing="1.5">${esc(config.sealLabel)}</text>
 
     <!-- Bottom 4-column stats strip -->
     <line x1="1" y1="278" x2="1279" y2="278" stroke="${theme.border}" stroke-width="1.2"/>
@@ -572,10 +562,9 @@ async function main() {
     data = generateSampleData(config.username);
   }
 
-  const [regBuf, boldBuf, avatarDataUri] = await Promise.all([
+  const [regBuf, boldBuf] = await Promise.all([
     fs.readFile(FONT_REG_PATH),
-    fs.readFile(FONT_BOLD_PATH),
-    buildCircularAvatarBase64(config)
+    fs.readFile(FONT_BOLD_PATH)
   ]);
 
   const allText = [
@@ -605,7 +594,7 @@ async function main() {
   for (const mode of ['light', 'dark']) {
     const theme = config.colors[mode];
     const files = {
-      [`hero-${mode}.svg`]: renderHeroCard({ config, data, theme, avatarDataUri, fontCss }),
+      [`hero-${mode}.svg`]: renderHeroCard({ config, data, theme, fontCss }),
       [`pill-1-${mode}.svg`]: renderPill({ width: 150, label: `@${config.username}`, accentColor: theme.coral, filled: true, theme, fontCss }),
       [`pill-2-${mode}.svg`]: renderPill({ width: 320, label: `${config.projects[0].name} ★ ${firstRepoStars}`, accentColor: theme.coral, filled: false, theme, fontCss }),
       [`pill-3-${mode}.svg`]: renderPill({ width: 205, label: `${reposCount} Repositories`, accentColor: theme.coral, filled: false, theme, fontCss }),
