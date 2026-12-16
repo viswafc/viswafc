@@ -39,7 +39,7 @@ function seededRand(seedStr) {
   };
 }
 
-function getIconSvg(slug, color, size = 18) {
+function getIconSvg(slug, color, size = 20) {
   const icon = Object.values(simpleIcons).find((i) => i.slug === slug);
   if (icon) {
     return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="${color}" xmlns="http://www.w3.org/2000/svg"><path d="${icon.path}"/></svg>`;
@@ -52,7 +52,7 @@ function getIconSvg(slug, color, size = 18) {
 }
 
 function generateSampleData(username) {
-  const rand = seededRand(`ink-seal-${username}-2026`);
+  const rand = seededRand(`monograph-${username}-2026`);
   const weeks = [];
   const today = new Date('2026-12-16T00:00:00Z');
   const start = new Date(today);
@@ -69,8 +69,9 @@ function generateSampleData(username) {
         days.push({ date: iso, contributionCount: 0, weekday: d });
         continue;
       }
-      const active = rand() > 0.72;
-      const count = active ? Math.floor(rand() * 6) + 1 : 0;
+      // Sparse realistic activity with recent highlights like the screenshot
+      const active = (w > 24 && rand() > 0.72) || (w === 51 && d === 2);
+      const count = active ? Math.floor(rand() * 5) + 1 : 0;
       total += count;
       days.push({ date: iso, contributionCount: count, weekday: d });
     }
@@ -82,21 +83,17 @@ function generateSampleData(username) {
     username,
     followers: 1,
     stats: {
-      commits: 184,
-      prs: 12,
-      issues: 6,
+      commits: 64,
+      prs: 4,
+      issues: 2,
       stars: 1,
       repos: 18
     },
-    calendar: {
-      totalContributions: total,
-      weeks
-    },
+    calendar: { totalContributions: total, weeks },
     languages: [
-      { name: 'TypeScript', percent: 44 },
-      { name: 'JavaScript', percent: 28 },
-      { name: 'Python', percent: 18 },
-      { name: 'Java', percent: 10 }
+      { name: 'TypeScript', percent: 48 },
+      { name: 'JavaScript', percent: 30 },
+      { name: 'Python', percent: 22 }
     ],
     repoMap: {}
   };
@@ -104,7 +101,7 @@ function generateSampleData(username) {
 
 async function buildFontCss(regBuf, boldBuf, textUsed) {
   const uniqueChars = Array.from(
-    new Set((textUsed + ' 0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz.,:-/()[]->#@+$&*;').split(''))
+    new Set((textUsed + ' 0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz.,:-/()[]·★;_@+&').split(''))
   ).join('');
   const [subReg, subBold] = await Promise.all([
     subsetFont(regBuf, uniqueChars, { targetFormat: 'woff2' }),
@@ -126,7 +123,7 @@ async function buildFontCss(regBuf, boldBuf, textUsed) {
   `;
 }
 
-async function buildAvatarDataUri(config) {
+async function buildCircularAvatarBase64(config) {
   const imgPath = path.join(ROOT, config.avatar.file);
   const meta = await sharp(imgPath).metadata();
   const crop = config.avatar.crop;
@@ -139,32 +136,29 @@ async function buildAvatarDataUri(config) {
 
   const buf = await sharp(imgPath)
     .extract(extract)
-    .resize(220, 220, { fit: 'cover' })
+    .resize(200, 200, { fit: 'cover' })
     .grayscale()
-    .modulate({ brightness: 1.02 })
-    .jpeg({ quality: 86 })
+    .modulate({ brightness: 1.05 })
+    .jpeg({ quality: 88 })
     .toBuffer();
 
   return `data:image/jpeg;base64,${buf.toString('base64')}`;
 }
 
-function wrapSvg({ width, height, title, fontCss, styles = '', body, theme, radius = 12 }) {
+function wrapSvg({ width, height, title, fontCss, styles = '', body, theme, radius = 10 }) {
   return `<?xml version="1.0" encoding="UTF-8"?>
 <svg width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(title)}">
   <title>${esc(title)}</title>
   <style>
     ${fontCss}
     * { box-sizing: border-box; }
-    .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
-    .serif { font-family: Georgia, 'Times New Roman', Times, serif; }
-    text { fill: ${theme.text}; }
+    .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; fill: ${theme.text}; }
+    .serif { font-family: Georgia, 'Times New Roman', serif; fill: ${theme.text}; }
+    .serif-italic { font-family: Georgia, 'Times New Roman', serif; font-style: italic; fill: ${theme.text}; }
     .muted { fill: ${theme.secondary}; }
     ${styles}
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation: none !important;
-        transition: none !important;
-      }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
     }
   </style>
   <rect x="1" y="1" width="${width - 2}" height="${height - 2}" rx="${radius}" fill="${theme.card}" stroke="${theme.border}" stroke-width="1.5"/>
@@ -173,105 +167,101 @@ function wrapSvg({ width, height, title, fontCss, styles = '', body, theme, radi
 `;
 }
 
-function renderHeroCard({ config, data, theme, avatarUri, fontCss }) {
-  const primaryCraft = data.languages?.[0]?.name || 'TypeScript';
-  const stackSummary = data.languages?.slice(0, 3).map((l) => l.name).join(' · ') || config.stackLine;
-
-  const styles = `
-    @keyframes sealPulse {
-      0%, 100% { opacity: 0.92; }
-      50% { opacity: 1; }
-    }
-    .seal-anim { animation: sealPulse 6s ease-in-out infinite; }
-  `;
+function renderHeroCard({ config, data, theme, avatarDataUri, fontCss }) {
+  const reposCount = data.stats?.repos ?? 18;
+  const starsCount = data.stats?.stars ?? 1;
+  const followersCount = data.followers ?? 1;
+  const primaryLang = data.languages?.[0]?.name || 'TypeScript';
+  const stackLine = data.languages?.length
+    ? data.languages.slice(0, 3).map((l) => l.name).join(' · ')
+    : config.stackLine;
 
   const body = `
     <defs>
       <clipPath id="avatar-clip">
-        <circle cx="1012" cy="134" r="56"/>
+        <circle cx="995" cy="148" r="64"/>
       </clipPath>
     </defs>
 
-    <!-- Subtle organic wave in lower-right of hero upper panel -->
-    <path d="M 780 262 C 890 198, 995 250, 1110 194 C 1175 162, 1235 182, 1278 168 L 1278 262 Z" fill="${theme.surface}" opacity="0.65"/>
+    <!-- Subtle organic wave in bottom right of upper hero -->
+    <path d="M 740 278 Q 860 220 980 250 T 1278 215 L 1278 278 Z" fill="${theme.surface}" opacity="0.55"/>
 
     <!-- Top monograph bar -->
-    <text x="28" y="34" font-size="11" class="mono muted" letter-spacing="1.4">MONOGRAPH SCROLL · @${esc(config.username.toUpperCase())}</text>
+    <text x="28" y="34" font-size="11" class="mono muted" letter-spacing="1.6">MONOGRAPH SCROLL · @${esc(config.username.toUpperCase())}</text>
     <text x="1252" y="34" font-size="11" class="mono muted" text-anchor="end">github.com/${esc(config.username)}</text>
-    <line x1="20" y1="50" x2="1260" y2="50" stroke="${theme.border}" stroke-width="1"/>
+    <line x1="1" y1="50" x2="1279" y2="50" stroke="${theme.border}" stroke-width="1.2"/>
 
     <!-- Left identity block -->
-    <rect x="28" y="76" width="8" height="8" rx="1.5" fill="${theme.coral}"/>
-    <text x="44" y="84" font-size="12" font-weight="700" class="mono muted" letter-spacing="1.4">${esc(config.displayName)} · ${esc(config.location)}</text>
+    <rect x="28" y="84" width="8" height="8" rx="1.5" fill="${theme.coral}"/>
+    <text x="44" y="92" font-size="11" font-weight="700" class="mono muted" letter-spacing="1.5">${esc(config.displayName)} · ${esc(config.location)}</text>
 
-    <text x="28" y="156" font-size="66" font-weight="700" class="serif" letter-spacing="-1">${esc(config.shortName)}<tspan fill="${theme.coral}">.</tspan></text>
-    <text x="28" y="196" font-size="19" font-style="italic" class="serif muted">${esc(config.tagline)}</text>
+    <text x="28" y="156" font-size="56" font-weight="700" class="serif" letter-spacing="-1">${esc(config.shortName)}<tspan fill="${theme.coral}">.</tspan></text>
+    <text x="28" y="194" font-size="19" class="serif-italic" opacity="0.92">${esc(config.tagline)}</text>
+    <text x="28" y="252" font-size="12" class="mono muted">STACK · <tspan fill="${theme.text}">${esc(stackLine)}</tspan></text>
 
-    <text x="28" y="244" font-size="12" class="mono muted">STACK · ${esc(config.stackLine)}</text>
+    <!-- Right portrait + coral seal stamp -->
+    <circle cx="995" cy="148" r="67" fill="none" stroke="${theme.coral}" stroke-width="1.5" stroke-opacity="0.7"/>
+    <image href="${avatarDataUri}" x="931" y="84" width="128" height="128" clip-path="url(#avatar-clip)" preserveAspectRatio="xMidYMid slice"/>
 
-    <!-- Right portrait + red seal stamp -->
-    <circle cx="1012" cy="134" r="58" fill="${theme.surface}" stroke="${theme.coral}" stroke-width="2" stroke-opacity="0.7"/>
-    <image href="${avatarUri}" x="956" y="78" width="112" height="112" clip-path="url(#avatar-clip)" preserveAspectRatio="xMidYMid slice"/>
+    <!-- Coral Seal Stamp -->
+    <rect x="1124" y="96" width="76" height="76" rx="6" fill="${theme.coral}"/>
+    <rect x="1132" y="104" width="60" height="60" rx="3" fill="none" stroke="${theme.card}" stroke-width="2"/>
+    <path d="M1146 118 H1178 M1162 118 V150 M1146 134 H1178 M1146 150 H1162" stroke="${theme.card}" stroke-width="2.6" stroke-linecap="round"/>
+    <text x="1162" y="194" font-size="10" font-weight="700" class="mono" fill="${theme.coral}" text-anchor="middle" letter-spacing="1.5">${esc(config.sealLabel)}</text>
 
-    <g class="seal-anim" transform="translate(1118, 78)">
-      <rect x="0" y="0" width="82" height="82" rx="8" fill="${theme.coral}"/>
-      <rect x="6" y="6" width="70" height="70" rx="5" fill="none" stroke="${theme.card}" stroke-width="1.8"/>
-      <path d="M22 20 V62 M41 20 V62 M60 20 V42 M22 41 H60 M41 28 H54 M22 52 H34" stroke="${theme.card}" stroke-width="2.2" stroke-linecap="round"/>
-      <text x="41" y="102" font-size="10" font-weight="700" class="mono" fill="${theme.coral}" text-anchor="middle" letter-spacing="1.8">${esc(config.sealLabel)}</text>
-    </g>
+    <!-- Bottom 4-column stats strip -->
+    <line x1="1" y1="278" x2="1279" y2="278" stroke="${theme.border}" stroke-width="1.2"/>
+    <line x1="320" y1="278" x2="320" y2="379" stroke="${theme.border}" stroke-width="1.2"/>
+    <line x1="640" y1="278" x2="640" y2="379" stroke="${theme.border}" stroke-width="1.2"/>
+    <line x1="960" y1="278" x2="960" y2="379" stroke="${theme.border}" stroke-width="1.2"/>
 
-    <!-- Horizontal & vertical dividers for 4-column stat strip -->
-    <line x1="20" y1="262" x2="1260" y2="262" stroke="${theme.border}" stroke-width="1"/>
-    <line x1="330" y1="262" x2="330" y2="368" stroke="${theme.border}" stroke-width="1"/>
-    <line x1="640" y1="262" x2="640" y2="368" stroke="${theme.border}" stroke-width="1"/>
-    <line x1="950" y1="262" x2="950" y2="368" stroke="${theme.border}" stroke-width="1"/>
+    <!-- Col 1: PUBLIC REPOS -->
+    <rect x="28" y="298" width="7" height="7" rx="1" fill="${theme.coral}"/>
+    <text x="42" y="305" font-size="10" font-weight="700" class="mono muted" letter-spacing="1.2">PUBLIC REPOS</text>
+    <text x="28" y="338" font-size="26" font-weight="700" class="serif">${reposCount}</text>
+    <text x="28" y="360" font-size="11" class="mono muted">${esc(stackLine)}</text>
 
-    <!-- Col 1: Public Repos -->
-    <rect x="28" y="284" width="7" height="7" rx="1" fill="${theme.coral}"/>
-    <text x="42" y="291" font-size="10.5" font-weight="700" class="mono muted" letter-spacing="1.2">PUBLIC REPOS</text>
-    <text x="28" y="326" font-size="26" font-weight="700" class="serif">${data.stats.repos}</text>
-    <text x="28" y="350" font-size="11.5" class="mono muted">${esc(stackSummary)}</text>
+    <!-- Col 2: TOTAL STARS -->
+    <rect x="348" y="298" width="7" height="7" rx="1" fill="${theme.teal}"/>
+    <text x="362" y="305" font-size="10" font-weight="700" class="mono muted" letter-spacing="1.2">TOTAL STARS</text>
+    <text x="348" y="338" font-size="26" font-weight="700" class="serif">${starsCount}</text>
+    <text x="348" y="360" font-size="11" class="mono muted">Verified Open Source</text>
 
-    <!-- Col 2: Total Stars -->
-    <rect x="354" y="284" width="7" height="7" rx="1" fill="${theme.teal}"/>
-    <text x="368" y="291" font-size="10.5" font-weight="700" class="mono muted" letter-spacing="1.2">TOTAL STARS</text>
-    <text x="354" y="326" font-size="26" font-weight="700" class="serif">${data.stats.stars}</text>
-    <text x="354" y="350" font-size="11.5" class="mono muted">Verified Open Source</text>
+    <!-- Col 3: FOLLOWERS -->
+    <rect x="668" y="298" width="7" height="7" rx="1" fill="${theme.gold}"/>
+    <text x="682" y="305" font-size="10" font-weight="700" class="mono muted" letter-spacing="1.2">FOLLOWERS</text>
+    <text x="668" y="338" font-size="26" font-weight="700" class="serif">${followersCount}</text>
+    <text x="668" y="360" font-size="11" class="mono muted">${esc(config.location)}</text>
 
-    <!-- Col 3: Followers -->
-    <rect x="664" y="284" width="7" height="7" rx="1" fill="${theme.gold}"/>
-    <text x="678" y="291" font-size="10.5" font-weight="700" class="mono muted" letter-spacing="1.2">FOLLOWERS</text>
-    <text x="664" y="326" font-size="26" font-weight="700" class="serif">${data.followers}</text>
-    <text x="664" y="350" font-size="11.5" class="mono muted">${esc(config.location)}</text>
-
-    <!-- Col 4: Primary Craft -->
-    <rect x="974" y="284" width="7" height="7" rx="1" fill="${theme.gold}"/>
-    <text x="988" y="291" font-size="10.5" font-weight="700" class="mono muted" letter-spacing="1.2">PRIMARY CRAFT</text>
-    <text x="974" y="326" font-size="24" font-weight="700" class="serif">${esc(primaryCraft)}</text>
-    <text x="974" y="350" font-size="11.5" class="mono muted">Seal Monograph</text>
+    <!-- Col 4: PRIMARY CRAFT -->
+    <rect x="988" y="298" width="7" height="7" rx="1" fill="${theme.gold}"/>
+    <text x="1002" y="305" font-size="10" font-weight="700" class="mono muted" letter-spacing="1.2">PRIMARY CRAFT</text>
+    <text x="988" y="338" font-size="26" font-weight="700" class="serif">${esc(primaryLang)}</text>
+    <text x="988" y="360" font-size="11" class="mono muted">Seal Monograph</text>
   `;
 
   return wrapSvg({
     width: 1280,
-    height: 370,
-    title: `${config.shortName} Monograph Hero`,
+    height: 380,
+    title: `${config.shortName} Monograph Profile`,
     fontCss,
-    styles,
     body,
     theme
   });
 }
 
-function renderPill({ width, label, filled, theme, fontCss, dotColor }) {
-  const bg = filled ? theme.coral : theme.card;
-  const txtColor = filled ? '#14110F' : theme.text;
-  const dot = filled ? '#14110F' : dotColor || theme.coral;
-  const stroke = filled ? theme.coral : theme.border;
+function renderPill({ width, label, accentColor, filled, theme, fontCss }) {
+  const bg = filled ? accentColor : theme.card;
+  const stroke = filled ? accentColor : theme.border;
+  const textColor = filled ? theme.card : theme.text;
+  const dot = filled ? '' : `<rect x="16" y="18" width="7" height="7" rx="1.5" fill="${accentColor}"/>`;
+  const tx = filled ? width / 2 : 32;
+  const anchor = filled ? 'middle' : 'start';
 
   const body = `
     <rect x="1" y="1" width="${width - 2}" height="42" rx="8" fill="${bg}" stroke="${stroke}" stroke-width="1.5"/>
-    <rect x="16" y="18" width="8" height="8" rx="1.5" fill="${dot}"/>
-    <text x="34" y="27" font-size="13.5" font-weight="700" class="mono" fill="${txtColor}">${esc(label)}</text>
+    ${dot}
+    <text x="${tx}" y="27" font-size="13" font-weight="700" class="mono" fill="${textColor}" text-anchor="${anchor}">${esc(label)}</text>
   `;
 
   return `<?xml version="1.0" encoding="UTF-8"?>
@@ -279,197 +269,195 @@ function renderPill({ width, label, filled, theme, fontCss, dotColor }) {
   <title>${esc(label)}</title>
   <style>${fontCss} .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }</style>
   ${body}
-</svg>
-`;
+</svg>`;
 }
 
 function renderSectionBar({ leftText, rightText, theme, fontCss }) {
   const body = `
-    <rect x="14" y="17" width="16" height="16" rx="3" fill="none" stroke="${theme.coral}" stroke-width="1.5"/>
-    <rect x="18" y="21" width="8" height="8" rx="1.5" fill="${theme.coral}"/>
-    <text x="42" y="31" font-size="16" font-weight="700" class="serif" letter-spacing="0.5">${esc(leftText)}</text>
-    <text x="1260" y="30" font-size="11.5" class="mono muted" text-anchor="end" letter-spacing="1">${esc(rightText)}</text>
+    <rect x="16" y="16" width="16" height="16" rx="2.5" fill="none" stroke="${theme.coral}" stroke-width="1.5"/>
+    <rect x="20" y="20" width="8" height="8" rx="1" fill="${theme.coral}"/>
+    <text x="44" y="29" font-size="16" font-weight="700" class="serif" letter-spacing="0.5">${esc(leftText)}</text>
+    <text x="1264" y="28" font-size="11" class="mono muted" text-anchor="end" letter-spacing="1.2">${esc(rightText)}</text>
+    <line x1="16" y1="44" x2="1264" y2="44" stroke="${theme.border}" stroke-width="1.2"/>
   `;
-
   return `<?xml version="1.0" encoding="UTF-8"?>
-<svg width="1280" height="50" viewBox="0 0 1280 50" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(leftText)}">
+<svg width="1280" height="48" viewBox="0 0 1280 48" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(leftText)}">
   <title>${esc(leftText)}</title>
   <style>
     ${fontCss}
-    .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
-    .serif { font-family: Georgia, 'Times New Roman', Times, serif; }
-    text { fill: ${theme.text}; }
+    .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; fill: ${theme.text}; }
+    .serif { font-family: Georgia, 'Times New Roman', serif; fill: ${theme.text}; }
     .muted { fill: ${theme.secondary}; }
   </style>
-  <line x1="0" y1="49" x2="1280" y2="49" stroke="${theme.border}" stroke-width="1"/>
   ${body}
-</svg>
-`;
+</svg>`;
 }
 
-function renderRepoCard({ project, liveRepo, theme, fontCss }) {
+function renderFolioCard({ project, data, theme, fontCss }) {
   const accent = theme[project.accentKey] || theme.coral;
-  const language = liveRepo?.language || project.language;
-  const stars = liveRepo?.stars ?? project.stars ?? 0;
-  const forks = liveRepo?.forks ?? project.forks ?? 0;
-  const desc = liveRepo?.description || project.description;
+  const live = data.repoMap?.[project.name];
+  const stars = live?.stars ?? project.stars ?? 0;
+  const forks = live?.forks ?? project.forks ?? 0;
+  const lang = live?.language || project.language;
+  const desc = live?.description || project.description;
 
-  // Word-wrap description into 2 lines
+  // Wrap description into max 2 lines
   const words = desc.split(' ');
-  let line1 = '';
-  let line2 = '';
+  let l1 = '';
+  let l2 = '';
   for (const w of words) {
-    if ((line1 + ' ' + w).trim().length <= 54) line1 = (line1 + ' ' + w).trim();
-    else line2 = (line2 + ' ' + w).trim();
+    if ((l1 + ' ' + w).trim().length <= 58) l1 = (l1 + ' ' + w).trim();
+    else l2 = (l2 + ' ' + w).trim();
   }
 
   const body = `
     <!-- Colored top accent stripe -->
-    <path d="M 10 2 H 620" stroke="${accent}" stroke-width="3" stroke-linecap="round"/>
+    <path d="M 10 1.5 H 620" stroke="${accent}" stroke-width="3" stroke-linecap="round"/>
 
-    <!-- Top-left folio & top-right square badge -->
-    <text x="28" y="34" font-size="11.5" font-weight="700" class="mono" fill="${accent}" letter-spacing="1.2">${esc(project.folio)} · ${esc(language.toUpperCase())}</text>
-    <rect x="582" y="20" width="20" height="20" rx="3" fill="none" stroke="${accent}" stroke-width="1.5"/>
-    <rect x="588" y="26" width="8" height="8" rx="1.5" fill="${accent}"/>
+    <!-- Top-right folio seal icon -->
+    <rect x="582" y="22" width="20" height="20" rx="3" fill="none" stroke="${accent}" stroke-width="1.5"/>
+    <rect x="588" y="28" width="8" height="8" rx="1" fill="${accent}"/>
 
-    <!-- Repo title & description -->
+    <text x="28" y="36" font-size="11" font-weight="700" class="mono muted" letter-spacing="1.4">${esc(project.folio)} · ${esc(lang.toUpperCase())}</text>
     <text x="28" y="76" font-size="25" font-weight="700" class="serif">${esc(project.name)}</text>
-    <text x="28" y="110" font-size="14" class="mono muted">${esc(line1)}</text>
-    ${line2 ? `<text x="28" y="132" font-size="14" class="mono muted">${esc(line2)}</text>` : ''}
+    <text x="28" y="112" font-size="13" class="mono muted">${esc(l1)}</text>
+    ${l2 ? `<text x="28" y="132" font-size="13" class="mono muted">${esc(l2)}</text>` : ''}
 
-    <!-- Bottom divider & metadata -->
-    <line x1="28" y1="166" x2="602" y2="166" stroke="${theme.border}" stroke-width="1"/>
-    <text x="28" y="190" font-size="12" class="mono muted">${esc(language)} · ★ ${stars} · Forks ${forks} · OSS</text>
+    <line x1="28" y1="168" x2="602" y2="168" stroke="${theme.border}" stroke-width="1"/>
+    <text x="28" y="192" font-size="12" class="mono muted">${esc(lang)} · ★ ${stars} · Forks ${forks} · OSS</text>
   `;
 
   return wrapSvg({
     width: 630,
-    height: 210,
+    height: 214,
     title: `${project.folio}: ${project.name}`,
     fontCss,
     body,
     theme,
-    radius: 10
+    radius: 8
   });
 }
 
-function renderSpaceShooterCard({ config, data, theme, fontCss }) {
-  const weeks = data.calendar.weeks.slice(-46);
-  const gridX = 86;
+function renderShooterCard({ config, data, theme, fontCss }) {
+  const weeks = data.calendar.weeks.slice(-53);
+  const gridX = 76;
   const gridY = 64;
-  const stepX = 24.4;
-  const stepY = 20;
-  const sq = 16;
+  const step = 21.6;
+  const size = 16.5;
 
-  let grid = '';
-  const activeCols = [];
+  let cells = '';
+  let activeTargets = 0;
+
   weeks.forEach((w, wi) => {
-    let colActive = false;
     w.contributionDays.forEach((d, di) => {
-      const x = (gridX + wi * stepX).toFixed(1);
-      const y = (gridY + di * stepY).toFixed(1);
+      const x = (gridX + wi * step).toFixed(1);
+      const y = (gridY + di * step).toFixed(1);
       const c = d.contributionCount;
       let fill = theme.squares[0];
-      if (c >= 6) fill = theme.squares[4];
-      else if (c >= 4) fill = theme.squares[3];
+      if (c >= 5) fill = theme.squares[4];
+      else if (c >= 3) fill = theme.squares[3];
       else if (c >= 2) fill = theme.squares[2];
       else if (c >= 1) fill = theme.squares[1];
-      if (c > 0) colActive = true;
-      grid += `<rect x="${x}" y="${y}" width="${sq}" height="${sq}" rx="2.5" fill="${fill}"/>`;
-    });
-    if (colActive) activeCols.push(wi);
-  });
+      if (c > 0) activeTargets++;
 
-  const targetCount = Math.min(16, Math.max(activeCols.length, 4));
+      const delay = ((wi * 0.04 + di * 0.02) % 3).toFixed(2);
+      if (c >= 3) {
+        cells += `<rect class="hit-cell" x="${x}" y="${y}" width="${size}" height="${size}" rx="2.5" fill="${fill}" style="animation-delay:${delay}s"/>`;
+      } else {
+        cells += `<rect x="${x}" y="${y}" width="${size}" height="${size}" rx="2.5" fill="${fill}"/>`;
+      }
+    });
+  });
 
   const styles = `
     @keyframes shipPatrol {
-      0%, 100% { transform: translateX(120px); }
-      25% { transform: translateX(460px); }
-      50% { transform: translateX(880px); }
-      75% { transform: translateX(620px); }
+      0%, 100% { transform: translateX(140px); }
+      50% { transform: translateX(1040px); }
     }
-    @keyframes laserShot {
-      0%, 8% { opacity: 0; transform: translateY(0); }
-      15% { opacity: 1; transform: translateY(-20px); }
-      55% { opacity: 0.9; transform: translateY(-135px); }
-      65%, 100% { opacity: 0; transform: translateY(-145px); }
+    @keyframes boltFire {
+      0%, 15% { opacity: 0; transform: translateY(0); }
+      25% { opacity: 1; transform: translateY(-20px); }
+      60% { opacity: 1; transform: translateY(-150px); }
+      70%, 100% { opacity: 0; transform: translateY(-180px); }
     }
-    .ship-group { animation: shipPatrol 14s ease-in-out infinite; }
-    .laser { animation: laserShot 2.8s linear infinite; }
+    @keyframes targetPulse {
+      0%, 40%, 100% { opacity: 1; }
+      55% { opacity: 0.25; }
+    }
+    .ship { animation: shipPatrol 11s ease-in-out infinite; }
+    .bolt { animation: boltFire 1.8s linear infinite; }
+    .hit-cell { animation: targetPulse 4s ease-in-out infinite; }
   `;
 
   const body = `
-    <!-- Header -->
-    <rect x="26" y="22" width="12" height="12" rx="2" fill="none" stroke="${theme.coral}" stroke-width="1.4"/>
-    <rect x="29" y="25" width="6" height="6" rx="1" fill="${theme.coral}"/>
-    <text x="48" y="33" font-size="12" font-weight="700" class="mono" letter-spacing="1.2">SPACE SHOOTER</text>
-    <text x="1254" y="33" font-size="11" class="mono muted" text-anchor="end">@${esc(config.username)} · LIVE SVG</text>
+    <rect x="28" y="22" width="14" height="14" rx="2" fill="none" stroke="${theme.coral}" stroke-width="1.3"/>
+    <rect x="32" y="26" width="6" height="6" rx="1" fill="${theme.coral}"/>
+    <text x="50" y="34" font-size="11" font-weight="700" class="mono muted" letter-spacing="1.4">SPACE SHOOTER</text>
+    <text x="1252" y="34" font-size="11" class="mono muted" text-anchor="end">@${esc(config.username)} · LIVE SVG</text>
 
-    <!-- Weekday labels -->
-    <text x="44" y="76" font-size="10.5" class="mono muted">MON</text>
-    <text x="44" y="116" font-size="10.5" class="mono muted">WED</text>
-    <text x="44" y="156" font-size="10.5" class="mono muted">FRI</text>
+    <!-- Day labels -->
+    <text x="40" y="96" font-size="10" class="mono muted">MON</text>
+    <text x="40" y="139" font-size="10" class="mono muted">WED</text>
+    <text x="40" y="182" font-size="10" class="mono muted">FRI</text>
 
-    <!-- Contribution grid -->
-    ${grid}
+    ${cells}
 
-    <!-- Subtle ground curve -->
-    <path d="M 86 248 Q 360 232 640 248 T 1200 244" stroke="${theme.border}" stroke-width="1.5" fill="none"/>
+    <!-- Subtle ground horizon line -->
+    <path d="M 28 262 Q 340 248 640 264 T 1252 254" stroke="${theme.border}" stroke-width="1.2" fill="none"/>
 
-    <!-- Animated Ship + Laser -->
-    <g class="ship-group">
-      <rect class="laser" x="14" y="210" width="4" height="12" rx="2" fill="${theme.coral}"/>
-      <path d="M 16 218 L 28 242 L 20 240 L 16 245 L 12 240 L 4 242 Z" fill="${theme.text}"/>
-      <rect x="13" y="232" width="6" height="5" rx="1" fill="${theme.coral}"/>
+    <!-- Animated Spaceship & Coral Laser Bolt -->
+    <g class="ship">
+      <rect class="bolt" x="-2" y="218" width="4" height="14" rx="2" fill="${theme.coral}"/>
+      <path d="M 0 228 L -10 250 L -26 256 L -12 260 L 12 260 L 26 256 L 10 250 Z" fill="${theme.text}"/>
+      <rect x="-3" y="242" width="6" height="6" rx="1" fill="${theme.coral}"/>
     </g>
 
-    <!-- Bottom bar -->
-    <rect x="26" y="276" width="8" height="8" rx="1.5" fill="${theme.coral}"/>
-    <text x="42" y="284" font-size="10.5" class="mono muted" letter-spacing="1">GITSKINS GRAPHQL · INK &amp; SEAL · ${targetCount} TARGETS</text>
+    <!-- Footer bar -->
+    <rect x="28" y="286" width="8" height="8" rx="1.5" fill="${theme.coral}"/>
+    <text x="44" y="294" font-size="10" class="mono muted" letter-spacing="1.2">GITSKINS GRAPHQL · INK &amp; SEAL · ${activeTargets} TARGETS</text>
 
-    <text x="1090" y="284" font-size="10.5" class="mono muted" text-anchor="end">SCORE ${data.calendar.totalContributions}</text>
-    <text x="1142" y="284" font-size="10.5" class="mono muted" text-anchor="end">LESS</text>
-    <rect x="1150" y="274" width="11" height="11" rx="2" fill="${theme.squares[0]}"/>
-    <rect x="1164" y="274" width="11" height="11" rx="2" fill="${theme.squares[1]}"/>
-    <rect x="1178" y="274" width="11" height="11" rx="2" fill="${theme.squares[2]}"/>
-    <rect x="1192" y="274" width="11" height="11" rx="2" fill="${theme.squares[3]}"/>
-    <rect x="1206" y="274" width="11" height="11" rx="2" fill="${theme.squares[4]}"/>
-    <text x="1224" y="284" font-size="10.5" class="mono muted">MORE</text>
+    <text x="1095" y="294" font-size="10" font-weight="700" class="mono" text-anchor="end">SCORE ${data.calendar.totalContributions}</text>
+    <text x="1142" y="294" font-size="10" class="mono muted" text-anchor="end">LESS</text>
+    <rect x="1150" y="285" width="10" height="10" rx="2" fill="${theme.squares[0]}"/>
+    <rect x="1164" y="285" width="10" height="10" rx="2" fill="${theme.squares[1]}"/>
+    <rect x="1178" y="285" width="10" height="10" rx="2" fill="${theme.squares[2]}"/>
+    <rect x="1192" y="285" width="10" height="10" rx="2" fill="${theme.squares[3]}"/>
+    <rect x="1206" y="285" width="10" height="10" rx="2" fill="${theme.squares[4]}"/>
+    <text x="1224" y="294" font-size="10" class="mono muted">MORE</text>
   `;
 
   return wrapSvg({
     width: 1280,
-    height: 304,
+    height: 316,
     title: 'Contribution Activity - Space Shooter',
     fontCss,
     styles,
     body,
     theme,
-    radius: 10
+    radius: 8
   });
 }
 
 function renderLinkCard({ link, idx, theme, fontCss }) {
-  const accentKeys = ['coral', 'teal', 'gold', 'coral'];
-  const dotColor = theme[accentKeys[idx % accentKeys.length]];
-  const iconSvg = getIconSvg(link.slug, theme.text, 22);
+  const accents = [theme.coral, theme.teal, theme.gold, theme.coral];
+  const color = accents[idx % accents.length];
+  const iconSvg = getIconSvg(link.slug, color, 22);
 
   const body = `
-    <g transform="translate(22, 30)">${iconSvg}</g>
-    <text x="58" y="38" font-size="16" font-weight="700" class="serif">${esc(link.name)}</text>
-    <text x="58" y="60" font-size="12" class="mono muted">${esc(link.handle)}</text>
-    <rect x="272" y="16" width="10" height="10" rx="2" fill="${dotColor}"/>
+    <g transform="translate(22, 31)">${iconSvg}</g>
+    <text x="58" y="38" font-size="15" font-weight="700" class="serif">${esc(link.name)}</text>
+    <text x="58" y="58" font-size="11" class="mono muted">${esc(link.handle)}</text>
+    <rect x="272" y="16" width="8" height="8" rx="1.5" fill="${color}"/>
   `;
 
   return wrapSvg({
     width: 300,
-    height: 82,
+    height: 84,
     title: `Link: ${link.name}`,
     fontCss,
     body,
     theme,
-    radius: 10
+    radius: 8
   });
 }
 
@@ -478,7 +466,6 @@ function pictureHtml(baseName, alt, widthAttr) {
 }
 
 function buildReadme(config) {
-  const firstRepo = config.projects[0];
   const projectLinks = config.projects.map(
     (p, i) => `<a href="${esc(p.url)}">${pictureHtml(`project-${i + 1}`, `${p.folio}: ${p.name}`, '49%')}</a>`
   );
@@ -492,8 +479,8 @@ function buildReadme(config) {
 
 <p align="left">
   <a href="https://github.com/${esc(config.username)}">${pictureHtml('pill-1', `@${config.username}`, '15%')}</a>
-  <a href="${esc(firstRepo.url)}">${pictureHtml('pill-2', firstRepo.name, '33%')}</a>
-  <a href="https://github.com/${esc(config.username)}?tab=repositories">${pictureHtml('pill-3', 'Repositories', '22%')}</a>
+  <a href="${esc(config.projects[0].url)}">${pictureHtml('pill-2', config.projects[0].name, '33%')}</a>
+  <a href="https://github.com/${esc(config.username)}?tab=repositories">${pictureHtml('pill-3', 'Repositories', '21%')}</a>
 </p>
 
 <p align="center">
@@ -515,7 +502,7 @@ function buildReadme(config) {
 </p>
 
 <p align="center">
-  ${pictureHtml('shooter', 'Space Shooter Contribution Activity', '100%')}
+  ${pictureHtml('shooter', 'Contribution Activity Space Shooter', '100%')}
 </p>
 
 <p align="center">
@@ -537,9 +524,9 @@ function buildPreviewHtml(config) {
       <div class="readme-frame ${mode}">
         <img class="full" src="cards/hero-${mode}.svg" alt="Hero" />
         <div class="pills">
-          <img src="cards/pill-1-${mode}.svg" alt="User Pill" />
-          <img src="cards/pill-2-${mode}.svg" alt="Featured Repo Pill" />
-          <img src="cards/pill-3-${mode}.svg" alt="Repos Count Pill" />
+          <img src="cards/pill-1-${mode}.svg" style="height:36px;width:auto" />
+          <img src="cards/pill-2-${mode}.svg" style="height:36px;width:auto" />
+          <img src="cards/pill-3-${mode}.svg" style="height:36px;width:auto" />
         </div>
         <img class="full" src="cards/projects-heading-${mode}.svg" alt="Selected Repositories" />
         <div class="pair">${projectGrid}</div>
@@ -554,18 +541,16 @@ function buildPreviewHtml(config) {
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>${esc(config.shortName)} — Monograph Profile Preview</title>
+  <title>${esc(config.shortName)} — Monograph Preview</title>
   <style>
     body { margin: 0; font-family: system-ui, sans-serif; background: #0d0e11; color: #f5efe6; padding: 24px; }
     .readme-frame { max-width: 896px; margin: 0 auto 32px; padding: 28px; border-radius: 12px; display: flex; flex-direction: column; gap: 14px; }
-    .readme-frame.dark { background: #101113; border: 1px solid #262320; }
+    .readme-frame.dark { background: #0d0e11; border: 1px solid #26221e; }
     .readme-frame.light { background: #ffffff; border: 1px solid #d0d7de; }
     img.full { width: 100%; height: auto; display: block; }
-    .pills { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
-    .pills img { height: 34px; width: auto; }
+    .pills { display: flex; gap: 10px; flex-wrap: wrap; }
     .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-    .pair img, .pair a img { width: 100%; height: auto; display: block; }
+    .pair img { width: 100%; height: auto; display: block; }
     .links-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
     .links-row img { width: 100%; height: auto; display: block; }
   </style>
@@ -587,10 +572,10 @@ async function main() {
     data = generateSampleData(config.username);
   }
 
-  const [regBuf, boldBuf, avatarUri] = await Promise.all([
+  const [regBuf, boldBuf, avatarDataUri] = await Promise.all([
     fs.readFile(FONT_REG_PATH),
     fs.readFile(FONT_BOLD_PATH),
-    buildAvatarDataUri(config)
+    buildCircularAvatarBase64(config)
   ]);
 
   const allText = [
@@ -603,55 +588,34 @@ async function main() {
     config.sealLabel,
     ...config.projects.map((p) => `${p.folio} ${p.name} ${p.description} ${p.language}`),
     ...config.links.map((l) => `${l.name} ${l.handle}`),
-    ...data.languages.map((l) => l.name),
-    'MONOGRAPH SCROLL PUBLIC REPOS TOTAL STARS FOLLOWERS PRIMARY CRAFT SELECTED REPOSITORIES VERIFIED REPOS CONTRIBUTION ACTIVITY SPACE SHOOTER LIVE SVG GITSKINS GRAPHQL INK SEAL TARGETS SCORE LESS MORE'
+    'MONOGRAPH SCROLL SELECTED REPOSITORIES CONTRIBUTION ACTIVITY SPACE SHOOTER PUBLIC REPOS TOTAL STARS FOLLOWERS PRIMARY CRAFT'
   ].join(' ');
 
   const fontCss = await buildFontCss(regBuf, boldBuf, allText);
-
-  // Clean old SVG cards first so no stale files remain
   await fs.mkdir(CARDS_DIR, { recursive: true });
+
+  // Clean old unused SVG files so profile/cards only contains the active cards
   const existing = await fs.readdir(CARDS_DIR);
   await Promise.all(existing.filter((f) => f.endsWith('.svg')).map((f) => fs.unlink(path.join(CARDS_DIR, f))));
 
-  const firstProject = config.projects[0];
-  const firstStars = data.repoMap?.[firstProject.name]?.stars ?? firstProject.stars ?? 0;
-  const pill2Label = `${firstProject.name} ★ ${firstStars}`;
-  const pill3Label = `${data.stats.repos} Repositories`;
+  const reposCount = data.stats?.repos ?? 18;
+  const firstRepoStars = data.repoMap?.[config.projects[0].name]?.stars ?? config.projects[0].stars ?? 0;
 
   const writes = [];
   for (const mode of ['light', 'dark']) {
     const theme = config.colors[mode];
     const files = {
-      [`hero-${mode}.svg`]: renderHeroCard({ config, data, theme, avatarUri, fontCss }),
-      [`pill-1-${mode}.svg`]: renderPill({ width: 146, label: `@${config.username}`, filled: true, theme, fontCss }),
-      [`pill-2-${mode}.svg`]: renderPill({
-        width: Math.max(220, pill2Label.length * 9.2 + 54),
-        label: pill2Label,
-        filled: false,
-        theme,
-        fontCss,
-        dotColor: theme.coral
-      }),
-      [`pill-3-${mode}.svg`]: renderPill({ width: 205, label: pill3Label, filled: false, theme, fontCss, dotColor: theme.coral }),
-      [`projects-heading-${mode}.svg`]: renderSectionBar({
-        leftText: 'SELECTED REPOSITORIES',
-        rightText: '04 VERIFIED REPOS',
-        theme,
-        fontCss
-      }),
-      [`activity-heading-${mode}.svg`]: renderSectionBar({
-        leftText: 'CONTRIBUTION ACTIVITY',
-        rightText: `@${config.username}`,
-        theme,
-        fontCss
-      }),
-      [`shooter-${mode}.svg`]: renderSpaceShooterCard({ config, data, theme, fontCss })
+      [`hero-${mode}.svg`]: renderHeroCard({ config, data, theme, avatarDataUri, fontCss }),
+      [`pill-1-${mode}.svg`]: renderPill({ width: 150, label: `@${config.username}`, accentColor: theme.coral, filled: true, theme, fontCss }),
+      [`pill-2-${mode}.svg`]: renderPill({ width: 320, label: `${config.projects[0].name} ★ ${firstRepoStars}`, accentColor: theme.coral, filled: false, theme, fontCss }),
+      [`pill-3-${mode}.svg`]: renderPill({ width: 205, label: `${reposCount} Repositories`, accentColor: theme.coral, filled: false, theme, fontCss }),
+      [`projects-heading-${mode}.svg`]: renderSectionBar({ leftText: 'SELECTED REPOSITORIES', rightText: '04 VERIFIED REPOS', theme, fontCss }),
+      [`activity-heading-${mode}.svg`]: renderSectionBar({ leftText: 'CONTRIBUTION ACTIVITY', rightText: `@${config.username}`, theme, fontCss }),
+      [`shooter-${mode}.svg`]: renderShooterCard({ config, data, theme, fontCss })
     };
 
     config.projects.forEach((project, idx) => {
-      const liveRepo = data.repoMap?.[project.name];
-      files[`project-${idx + 1}-${mode}.svg`] = renderRepoCard({ project, liveRepo, theme, fontCss });
+      files[`project-${idx + 1}-${mode}.svg`] = renderFolioCard({ project, data, theme, fontCss });
     });
 
     config.links.forEach((link, idx) => {
@@ -667,7 +631,7 @@ async function main() {
   writes.push(fs.writeFile(PREVIEW_PATH, buildPreviewHtml(config), 'utf8'));
   await Promise.all(writes);
 
-  console.log(`Rendered ${Object.keys(config.projects).length * 2 + Object.keys(config.links).length * 2 + 14} SVG cards to profile/cards/, updated README.md, and wrote profile/preview.html.`);
+  console.log(`Rendered ${writes.length - 2} SVG cards to profile/cards/, updated README.md, and wrote profile/preview.html.`);
 }
 
 main().catch((err) => {

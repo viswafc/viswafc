@@ -39,10 +39,10 @@
     },
     {
       "folio": "FOLIO IV",
-      "name": "JARWIS_OPEN",
-      "url": "https://github.com/viswafc/JARWIS_OPEN",
-      "description": "Open-source TypeScript repository by @viswafc.",
-      "language": "TypeScript",
+      "name": "DeepTrace",
+      "url": "https://github.com/viswafc/DeepTrace",
+      "description": "Code profiling and execution tracing platform for spotting performance bottlenecks.",
+      "language": "Python",
       "stars": 0,
       "forks": 0,
       "accentKey": "gold"

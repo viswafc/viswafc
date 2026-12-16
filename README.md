@@ -5,7 +5,7 @@
 <p align="left">
   <a href="https://github.com/viswafc"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/pill-1-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/pill-1-light.svg"><img alt="@viswafc" src="profile/cards/pill-1-dark.svg" width="15%"></picture></a>
   <a href="https://github.com/viswafc/LINKEDIN-MCP-BY-VISWA"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/pill-2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/pill-2-light.svg"><img alt="LINKEDIN-MCP-BY-VISWA" src="profile/cards/pill-2-dark.svg" width="33%"></picture></a>
-  <a href="https://github.com/viswafc?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/pill-3-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/pill-3-light.svg"><img alt="Repositories" src="profile/cards/pill-3-dark.svg" width="22%"></picture></a>
+  <a href="https://github.com/viswafc?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/pill-3-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/pill-3-light.svg"><img alt="Repositories" src="profile/cards/pill-3-dark.svg" width="21%"></picture></a>
 </p>
 
 <p align="center">
@@ -19,7 +19,7 @@
 
 <p align="center">
   <a href="https://github.com/viswafc/LEETCODE-dailysprint"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-3-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/project-3-light.svg"><img alt="FOLIO III: LEETCODE-dailysprint" src="profile/cards/project-3-dark.svg" width="49%"></picture></a>
-  <a href="https://github.com/viswafc/JARWIS_OPEN"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-4-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/project-4-light.svg"><img alt="FOLIO IV: JARWIS_OPEN" src="profile/cards/project-4-dark.svg" width="49%"></picture></a>
+  <a href="https://github.com/viswafc/DeepTrace"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-4-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/project-4-light.svg"><img alt="FOLIO IV: DeepTrace" src="profile/cards/project-4-dark.svg" width="49%"></picture></a>
 </p>
 
 <p align="center">
@@ -27,7 +27,7 @@
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/shooter-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/shooter-light.svg"><img alt="Space Shooter Contribution Activity" src="profile/cards/shooter-dark.svg" width="100%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/shooter-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/shooter-light.svg"><img alt="Contribution Activity Space Shooter" src="profile/cards/shooter-dark.svg" width="100%"></picture>
 </p>
 
 <p align="center">
