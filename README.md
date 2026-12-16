@@ -27,7 +27,7 @@
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/shooter-dark.svg?v=77efeeba"><source media="(prefers-color-scheme: light)" srcset="profile/cards/shooter-light.svg?v=28d762a9"><img alt="Contribution Activity Space Shooter" src="profile/cards/shooter-dark.svg?v=77efeeba" width="100%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/shooter-dark.svg?v=8b2bc836"><source media="(prefers-color-scheme: light)" srcset="profile/cards/shooter-light.svg?v=96efdfec"><img alt="Contribution Activity Space Shooter" src="profile/cards/shooter-dark.svg?v=8b2bc836" width="100%"></picture>
 </p>
 
 <p align="center">
