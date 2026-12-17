@@ -1,10 +1,10 @@
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/hero-dark.svg?v=0df2e4f2"><source media="(prefers-color-scheme: light)" srcset="profile/cards/hero-light.svg?v=d4460ea4"><img alt="viswafc - Addicted to DEVELOPMENT and INNOVATION ( ;" src="profile/cards/hero-dark.svg?v=0df2e4f2" width="100%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/hero-dark.svg?v=a8f9d45a"><source media="(prefers-color-scheme: light)" srcset="profile/cards/hero-light.svg?v=4160a4bd"><img alt="viswafc - Addicted to DEVELOPMENT and INNOVATION ( ;" src="profile/cards/hero-dark.svg?v=a8f9d45a" width="100%"></picture>
 </p>
 
 <p align="left">
   <a href="https://github.com/viswafc"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/pill-1-dark.svg?v=4ebf071c"><source media="(prefers-color-scheme: light)" srcset="profile/cards/pill-1-light.svg?v=33d8cb79"><img alt="@viswafc" src="profile/cards/pill-1-dark.svg?v=4ebf071c" width="15%"></picture></a>
-  <a href="https://github.com/viswafc/LINKEDIN-MCP-BY-VISWA"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/pill-2-dark.svg?v=7ac3dc49"><source media="(prefers-color-scheme: light)" srcset="profile/cards/pill-2-light.svg?v=cbc202b4"><img alt="LINKEDIN-MCP-BY-VISWA" src="profile/cards/pill-2-dark.svg?v=7ac3dc49" width="33%"></picture></a>
+  <a href="https://github.com/viswafc/LINKEDIN-MCP-BY-VISWA"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/pill-2-dark.svg?v=522e4583"><source media="(prefers-color-scheme: light)" srcset="profile/cards/pill-2-light.svg?v=9a392ae1"><img alt="LINKEDIN-MCP-BY-VISWA" src="profile/cards/pill-2-dark.svg?v=522e4583" width="33%"></picture></a>
   <a href="https://github.com/viswafc?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/pill-3-dark.svg?v=2be4d456"><source media="(prefers-color-scheme: light)" srcset="profile/cards/pill-3-light.svg?v=2ba2cdc3"><img alt="Repositories" src="profile/cards/pill-3-dark.svg?v=2be4d456" width="21%"></picture></a>
 </p>
 
@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/viswafc/LINKEDIN-MCP-BY-VISWA"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-1-dark.svg?v=c3b7a55d"><source media="(prefers-color-scheme: light)" srcset="profile/cards/project-1-light.svg?v=3c4d587f"><img alt="FOLIO I: LINKEDIN-MCP-BY-VISWA" src="profile/cards/project-1-dark.svg?v=c3b7a55d" width="49%"></picture></a>
+  <a href="https://github.com/viswafc/LINKEDIN-MCP-BY-VISWA"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-1-dark.svg?v=41276452"><source media="(prefers-color-scheme: light)" srcset="profile/cards/project-1-light.svg?v=2083e80b"><img alt="FOLIO I: LINKEDIN-MCP-BY-VISWA" src="profile/cards/project-1-dark.svg?v=41276452" width="49%"></picture></a>
   <a href="https://github.com/viswafc/Bus_booking_internship"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-2-dark.svg?v=047c3201"><source media="(prefers-color-scheme: light)" srcset="profile/cards/project-2-light.svg?v=5e342ed7"><img alt="FOLIO II: Bus_booking_internship" src="profile/cards/project-2-dark.svg?v=047c3201" width="49%"></picture></a>
 </p>
 
@@ -27,7 +27,7 @@
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/shooter-dark.svg?v=8b2bc836"><source media="(prefers-color-scheme: light)" srcset="profile/cards/shooter-light.svg?v=96efdfec"><img alt="Contribution Activity Space Shooter" src="profile/cards/shooter-dark.svg?v=8b2bc836" width="100%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/shooter-dark.svg?v=e6afee94"><source media="(prefers-color-scheme: light)" srcset="profile/cards/shooter-light.svg?v=401cd947"><img alt="Contribution Activity Space Shooter" src="profile/cards/shooter-dark.svg?v=e6afee94" width="100%"></picture>
 </p>
 
 <p align="center">

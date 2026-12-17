@@ -65,7 +65,7 @@
     <!-- Col 2: TOTAL STARS -->
     <rect x="348" y="298" width="7" height="7" rx="1" fill="#4FA8A4"/>
     <text x="362" y="305" font-size="10" font-weight="700" class="mono muted" letter-spacing="1.2">TOTAL STARS</text>
-    <text x="348" y="338" font-size="26" font-weight="700" class="serif">1</text>
+    <text x="348" y="338" font-size="26" font-weight="700" class="serif">2</text>
     <text x="348" y="360" font-size="11" class="mono muted">Verified Open Source</text>
 
     <!-- Col 3: FOLLOWERS -->
