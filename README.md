@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/viswafc/LINKEDIN-MCP-BY-VISWA"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-1-dark.svg?v=41276452"><source media="(prefers-color-scheme: light)" srcset="profile/cards/project-1-light.svg?v=2083e80b"><img alt="FOLIO I: LINKEDIN-MCP-BY-VISWA" src="profile/cards/project-1-dark.svg?v=41276452" width="49%"></picture></a>
+  <a href="https://github.com/viswafc/LINKEDIN-MCP-BY-VISWA"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-1-dark.svg?v=50815ea5"><source media="(prefers-color-scheme: light)" srcset="profile/cards/project-1-light.svg?v=4b8fb0c4"><img alt="FOLIO I: LINKEDIN-MCP-BY-VISWA" src="profile/cards/project-1-dark.svg?v=50815ea5" width="49%"></picture></a>
   <a href="https://github.com/viswafc/Bus_booking_internship"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-2-dark.svg?v=047c3201"><source media="(prefers-color-scheme: light)" srcset="profile/cards/project-2-light.svg?v=5e342ed7"><img alt="FOLIO II: Bus_booking_internship" src="profile/cards/project-2-dark.svg?v=047c3201" width="49%"></picture></a>
 </p>
 
@@ -27,7 +27,7 @@
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/shooter-dark.svg?v=bf2c0829"><source media="(prefers-color-scheme: light)" srcset="profile/cards/shooter-light.svg?v=b943b538"><img alt="Contribution Activity Space Shooter" src="profile/cards/shooter-dark.svg?v=bf2c0829" width="100%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/shooter-dark.svg?v=826fba36"><source media="(prefers-color-scheme: light)" srcset="profile/cards/shooter-light.svg?v=365a36cf"><img alt="Contribution Activity Space Shooter" src="profile/cards/shooter-dark.svg?v=826fba36" width="100%"></picture>
 </p>
 
 <p align="center">

@@ -37,8 +37,8 @@
 
     <text x="28" y="36" font-size="11" font-weight="700" class="mono muted" letter-spacing="1.4">FOLIO I · TYPESCRIPT</text>
     <text x="28" y="76" font-size="25" font-weight="700" class="serif">LINKEDIN-MCP-BY-VISWA</text>
-    <text x="28" y="112" font-size="13" class="mono muted">Open-source TypeScript repository by @viswafc.</text>
-    
+    <text x="28" y="112" font-size="13" class="mono muted">Connect once. Manage through any compatible AI. Universal,</text>
+    <text x="28" y="132" font-size="13" class="mono muted">self-hostable LinkedIn MCP server with OAuth 2.1, Google Sign-In, media pipeline, and scheduling.</text>
 
     <line x1="28" y1="168" x2="602" y2="168" stroke="#DED6CA" stroke-width="1"/>
     <text x="28" y="192" font-size="12" class="mono muted">TypeScript · ★ 1 · Forks 0 · OSS</text>
