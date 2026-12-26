@@ -1,11 +1,11 @@
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/hero-dark.svg?v=a8f9d45a"><source media="(prefers-color-scheme: light)" srcset="profile/cards/hero-light.svg?v=4160a4bd"><img alt="viswafc - Addicted to DEVELOPMENT and INNOVATION ( ;" src="profile/cards/hero-dark.svg?v=a8f9d45a" width="100%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/hero-dark.svg?v=962f0790"><source media="(prefers-color-scheme: light)" srcset="profile/cards/hero-light.svg?v=8ec1ac55"><img alt="viswafc - Addicted to DEVELOPMENT and INNOVATION ( ;" src="profile/cards/hero-dark.svg?v=962f0790" width="100%"></picture>
 </p>
 
 <p align="left">
   <a href="https://github.com/viswafc"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/pill-1-dark.svg?v=4ebf071c"><source media="(prefers-color-scheme: light)" srcset="profile/cards/pill-1-light.svg?v=33d8cb79"><img alt="@viswafc" src="profile/cards/pill-1-dark.svg?v=4ebf071c" width="15%"></picture></a>
   <a href="https://github.com/viswafc/LINKEDIN-MCP-BY-VISWA"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/pill-2-dark.svg?v=522e4583"><source media="(prefers-color-scheme: light)" srcset="profile/cards/pill-2-light.svg?v=9a392ae1"><img alt="LINKEDIN-MCP-BY-VISWA" src="profile/cards/pill-2-dark.svg?v=522e4583" width="33%"></picture></a>
-  <a href="https://github.com/viswafc?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/pill-3-dark.svg?v=2be4d456"><source media="(prefers-color-scheme: light)" srcset="profile/cards/pill-3-light.svg?v=2ba2cdc3"><img alt="Repositories" src="profile/cards/pill-3-dark.svg?v=2be4d456" width="21%"></picture></a>
+  <a href="https://github.com/viswafc?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/pill-3-dark.svg?v=04e6eb65"><source media="(prefers-color-scheme: light)" srcset="profile/cards/pill-3-light.svg?v=de649322"><img alt="Repositories" src="profile/cards/pill-3-dark.svg?v=04e6eb65" width="21%"></picture></a>
 </p>
 
 <p align="center">
@@ -27,7 +27,7 @@
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/shooter-dark.svg?v=3bb7ea1d"><source media="(prefers-color-scheme: light)" srcset="profile/cards/shooter-light.svg?v=9e1ab70b"><img alt="Contribution Activity Space Shooter" src="profile/cards/shooter-dark.svg?v=3bb7ea1d" width="100%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/shooter-dark.svg?v=48eb1e08"><source media="(prefers-color-scheme: light)" srcset="profile/cards/shooter-light.svg?v=5c2c6eb8"><img alt="Contribution Activity Space Shooter" src="profile/cards/shooter-dark.svg?v=48eb1e08" width="100%"></picture>
 </p>
 
 <p align="center">

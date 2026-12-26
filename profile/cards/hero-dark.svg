@@ -42,7 +42,7 @@
 
     <text x="28" y="156" font-size="56" font-weight="700" class="serif" letter-spacing="-1">viswafc<tspan fill="#E05A52">.</tspan></text>
     <text x="28" y="194" font-size="19" class="serif-italic" opacity="0.92">Addicted to DEVELOPMENT and INNOVATION ( ;</text>
-    <text x="28" y="252" font-size="12" class="mono muted">STACK · <tspan fill="#F5EFE6">TypeScript · JavaScript · Python</tspan></text>
+    <text x="28" y="252" font-size="12" class="mono muted">STACK · <tspan fill="#F5EFE6">TypeScript · Go · JavaScript</tspan></text>
 
     <!-- Coral Seal Stamp -->
     <rect x="1144" y="92" width="76" height="76" rx="6" fill="#E05A52"/>
@@ -59,8 +59,8 @@
     <!-- Col 1: PUBLIC REPOS -->
     <rect x="28" y="298" width="7" height="7" rx="1" fill="#E05A52"/>
     <text x="42" y="305" font-size="10" font-weight="700" class="mono muted" letter-spacing="1.2">PUBLIC REPOS</text>
-    <text x="28" y="338" font-size="26" font-weight="700" class="serif">18</text>
-    <text x="28" y="360" font-size="11" class="mono muted">TypeScript · JavaScript · Python</text>
+    <text x="28" y="338" font-size="26" font-weight="700" class="serif">19</text>
+    <text x="28" y="360" font-size="11" class="mono muted">TypeScript · Go · JavaScript</text>
 
     <!-- Col 2: TOTAL STARS -->
     <rect x="348" y="298" width="7" height="7" rx="1" fill="#4FA8A4"/>
